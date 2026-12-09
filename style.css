@@ -2,7 +2,7 @@
 Theme Name: HäuselGrundschule (Emerge)
 Template: emerge-preschool
 Description: Child theme of Emerge Preschool for the HäuselGrundschule Zuzenhausen. Replaces the theme's English demo content with the school's own header, footer, menus and German labels.
-Version: 1.10.0
+Version: 1.10.1
 Requires at least: 6.3
 Requires PHP: 7.4
 Text Domain: haeusel-emerge
@@ -1657,4 +1657,19 @@ body .haeusel-news-archive .haeusel-news-title a:is(:hover, :focus-visible, :vis
 @media (max-width: 600px) {
 	.haeusel-termin,
 	.haeusel-termine-short .haeusel-termin { grid-template-columns: 1fr; gap: 0.1rem; }
+}
+
+/* Farbige Vollbreite-Abschnitte im Inhalt (z. B. Aktuelles, Demnächst, Kontakt-Aufruf):
+   wie das Hero-Banner max. 1680px breit, darüber rundum abgerundet. */
+.wp-block-post-content .wp-block-group.alignfull.has-background {
+	max-width: 1680px;
+	margin-left: max(calc(var(--wp--style--root--padding-left) * -1), calc((100% - 1680px) / 2)) !important;
+	margin-right: max(calc(var(--wp--style--root--padding-right) * -1), calc((100% - 1680px) / 2)) !important;
+}
+:not(.has-global-padding) > .wp-block-group.alignfull.has-background {
+	margin-left: max(0px, calc((100% - 1680px) / 2)) !important;
+	margin-right: max(0px, calc((100% - 1680px) / 2)) !important;
+}
+@media (min-width: 1681px) {
+	.wp-block-post-content .wp-block-group.alignfull.has-background { border-radius: 10px; }
 }
