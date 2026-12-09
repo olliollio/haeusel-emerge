@@ -189,7 +189,7 @@ function haeusel_termin_item( $post ) {
 	$end  = get_post_meta( $post->ID, 'termin_end', true );
 	return sprintf(
 		'<li class="haeusel-termin%s"><span class="haeusel-termin-date">%s</span><span class="haeusel-termin-text">%s%s</span></li>',
-		$end ? ' is-range' : '',
+		( $end ? ' is-range' : '' ) . ( false !== mb_stripos( get_the_title( $post ), 'ferien' ) ? ' is-holiday' : '' ),
 		esc_html( haeusel_termin_date_label( $post->ID ) ),
 		esc_html( get_the_title( $post ) ),
 		$time ? ' <span class="haeusel-termin-time">' . esc_html( $time ) . '</span>' : ''

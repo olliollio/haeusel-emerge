@@ -1597,8 +1597,9 @@ body .haeusel-news-archive .haeusel-news-title a:is(:hover, :focus-visible, :vis
 .haeusel-termin + .haeusel-termin { border-top: 1px solid rgba(64, 64, 64, 0.12); }
 .haeusel-termin-date { font-weight: 700; white-space: nowrap; font-size: 0.95em; }
 .haeusel-termin-time { display: block; font-size: 0.85em; opacity: 0.85; }
-/* Mehrtägige Termine (meist Ferien): Text als weiße Pille. */
-.haeusel-termin.is-range .haeusel-termin-text {
+/* Ferien: Text als weiße Pille. */
+.haeusel-termin.is-holiday .haeusel-termin-text {
+	align-self: start;
 	justify-self: start;
 	padding: 0 0.6rem;
 	border-radius: 5px;
