@@ -331,3 +331,6 @@ add_filter(
 
 /* Shortcode blocks in templates/patterns are not run through do_shortcode by core. */
 add_filter( 'render_block_core/shortcode', 'do_shortcode' );
+
+/* Termine (eigener Inhaltstyp statt TaskCards-Pinnwand). */
+require_once get_stylesheet_directory() . '/inc/termine.php';
