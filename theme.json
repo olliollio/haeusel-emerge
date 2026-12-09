@@ -1,0 +1,353 @@
+{
+	"$schema": "https://schemas.wp.org/wp/6.7/theme.json",
+	"version": 3,
+	"settings": {
+		"color": {
+			"palette": [
+				{
+					"slug": "primary",
+					"color": "#3cd6cd",
+					"name": "Türkis (Logo)"
+				},
+				{
+					"slug": "highlight",
+					"color": "#ffcb00",
+					"name": "Gelb (Logo)"
+				},
+				{
+					"slug": "orange",
+					"color": "#f99556",
+					"name": "Orange (Logo)"
+				},
+				{
+					"slug": "light-blue",
+					"color": "#9bbbd6",
+					"name": "Hellblau (Logo)"
+				},
+				{
+					"color": "#d4f6f4",
+					"name": "Türkis hell",
+					"slug": "primary-light"
+				},
+				{
+					"color": "#fff4c7",
+					"name": "Gelb hell",
+					"slug": "highlight-light"
+				},
+				{
+					"color": "#fee8da",
+					"name": "Orange hell",
+					"slug": "orange-light"
+				},
+				{
+					"color": "#e9f0f6",
+					"name": "Hellblau hell",
+					"slug": "light-blue-light"
+				},
+				{
+					"slug": "contrast",
+					"color": "#404040",
+					"name": "Grau (Logo & Text)"
+				},
+				{
+					"slug": "base",
+					"color": "#ffffff",
+					"name": "Weiß"
+				},
+				{
+					"slug": "alter",
+					"color": "#f4f4f4",
+					"name": "Hellgrau (Flächen)"
+				},
+				{
+					"slug": "outline",
+					"color": "#dadada",
+					"name": "Grau hell (Linien)"
+				},
+				{
+					"slug": "secondary",
+					"color": "#404040",
+					"name": "Grau (Text) – Datum, Rubriken"
+				},
+				{
+					"slug": "accent",
+					"color": "#404040",
+					"name": "Grau (Text auf Farbe)"
+				},
+				{
+					"slug": "heading",
+					"color": "#404040",
+					"name": "Grau (Überschriften)"
+				},
+				{
+					"slug": "transparent",
+					"color": "transparent",
+					"name": "Transparent"
+				}
+			]
+		},
+		"typography": {
+			"fontFamilies": [
+				{
+					"fontFamily": "-apple-system,BlinkMacSystemFont,\"Segoe UI\",Roboto,Oxygen-Sans,Ubuntu,Cantarell,\"Helvetica Neue\",sans-serif",
+					"name": "System",
+					"slug": "system"
+				},
+				{
+					"fontFamily": "\"Times New Roman\",\"New York\",Times,\"Noto Serif\",serif",
+					"name": "Serif",
+					"slug": "serif"
+				},
+				{
+					"fontFamily": "Consolas,Menlo,Monaco,\"SF Mono\",\"DejaVu Sans Mono\",\"Roboto Mono\",\"Courier New\",Courier,monospace",
+					"name": "Monospace",
+					"slug": "monospace"
+				},
+				{
+					"name": "Nunito",
+					"slug": "nunito",
+					"fontFamily": "Nunito, sans-serif",
+					"fontFace": [
+						{
+							"fontFamily": "Nunito",
+							"fontStyle": "normal",
+							"fontWeight": "300",
+							"fontDisplay": "swap",
+							"src": [
+								"file:./assets/fonts/nunito/nunito-v32-latin-300.woff2"
+							]
+						},
+						{
+							"fontFamily": "Nunito",
+							"fontStyle": "italic",
+							"fontWeight": "300",
+							"fontDisplay": "swap",
+							"src": [
+								"file:./assets/fonts/nunito/nunito-v32-latin-300italic.woff2"
+							]
+						},
+						{
+							"fontFamily": "Nunito",
+							"fontStyle": "normal",
+							"fontWeight": "400",
+							"fontDisplay": "swap",
+							"src": [
+								"file:./assets/fonts/nunito/nunito-v32-latin-regular.woff2"
+							]
+						},
+						{
+							"fontFamily": "Nunito",
+							"fontStyle": "italic",
+							"fontWeight": "400",
+							"fontDisplay": "swap",
+							"src": [
+								"file:./assets/fonts/nunito/nunito-v32-latin-italic.woff2"
+							]
+						},
+						{
+							"fontFamily": "Nunito",
+							"fontStyle": "normal",
+							"fontWeight": "500",
+							"fontDisplay": "swap",
+							"src": [
+								"file:./assets/fonts/nunito/nunito-v32-latin-500.woff2"
+							]
+						},
+						{
+							"fontFamily": "Nunito",
+							"fontStyle": "italic",
+							"fontWeight": "500",
+							"fontDisplay": "swap",
+							"src": [
+								"file:./assets/fonts/nunito/nunito-v32-latin-500italic.woff2"
+							]
+						},
+						{
+							"fontFamily": "Nunito",
+							"fontStyle": "normal",
+							"fontWeight": "600",
+							"fontDisplay": "swap",
+							"src": [
+								"file:./assets/fonts/nunito/nunito-v32-latin-600.woff2"
+							]
+						},
+						{
+							"fontFamily": "Nunito",
+							"fontStyle": "italic",
+							"fontWeight": "600",
+							"fontDisplay": "swap",
+							"src": [
+								"file:./assets/fonts/nunito/nunito-v32-latin-600italic.woff2"
+							]
+						},
+						{
+							"fontFamily": "Nunito",
+							"fontStyle": "normal",
+							"fontWeight": "700",
+							"fontDisplay": "swap",
+							"src": [
+								"file:./assets/fonts/nunito/nunito-v32-latin-700.woff2"
+							]
+						},
+						{
+							"fontFamily": "Nunito",
+							"fontStyle": "italic",
+							"fontWeight": "700",
+							"fontDisplay": "swap",
+							"src": [
+								"file:./assets/fonts/nunito/nunito-v32-latin-700italic.woff2"
+							]
+						},
+						{
+							"fontFamily": "Nunito",
+							"fontStyle": "normal",
+							"fontWeight": "800",
+							"fontDisplay": "swap",
+							"src": [
+								"file:./assets/fonts/nunito/nunito-v32-latin-800.woff2"
+							]
+						},
+						{
+							"fontFamily": "Nunito",
+							"fontStyle": "italic",
+							"fontWeight": "800",
+							"fontDisplay": "swap",
+							"src": [
+								"file:./assets/fonts/nunito/nunito-v32-latin-800italic.woff2"
+							]
+						},
+						{
+							"fontFamily": "Nunito",
+							"fontStyle": "normal",
+							"fontWeight": "900",
+							"fontDisplay": "swap",
+							"src": [
+								"file:./assets/fonts/nunito/nunito-v32-latin-900.woff2"
+							]
+						},
+						{
+							"fontFamily": "Nunito",
+							"fontStyle": "italic",
+							"fontWeight": "900",
+							"fontDisplay": "swap",
+							"src": [
+								"file:./assets/fonts/nunito/nunito-v32-latin-900italic.woff2"
+							]
+						}
+					]
+				},
+				{
+					"name": "Playwrite DE Grund",
+					"slug": "playwrite-de-grund",
+					"fontFamily": "\"Playwrite DE Grund\", cursive",
+					"fontFace": [
+						{
+							"fontFamily": "Playwrite DE Grund",
+							"fontStyle": "normal",
+							"fontWeight": "100",
+							"fontDisplay": "swap",
+							"src": [
+								"file:./assets/fonts/playwrite-de-grund/playwrite-de-grund-v11-latin-100.woff2"
+							]
+						},
+						{
+							"fontFamily": "Playwrite DE Grund",
+							"fontStyle": "normal",
+							"fontWeight": "200",
+							"fontDisplay": "swap",
+							"src": [
+								"file:./assets/fonts/playwrite-de-grund/playwrite-de-grund-v11-latin-200.woff2"
+							]
+						},
+						{
+							"fontFamily": "Playwrite DE Grund",
+							"fontStyle": "normal",
+							"fontWeight": "300",
+							"fontDisplay": "swap",
+							"src": [
+								"file:./assets/fonts/playwrite-de-grund/playwrite-de-grund-v11-latin-300.woff2"
+							]
+						},
+						{
+							"fontFamily": "Playwrite DE Grund",
+							"fontStyle": "normal",
+							"fontWeight": "400",
+							"fontDisplay": "swap",
+							"src": [
+								"file:./assets/fonts/playwrite-de-grund/playwrite-de-grund-v11-latin-regular.woff2"
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	"styles": {
+		"elements": {
+			"heading": {
+				"typography": {
+					"fontFamily": "var(--wp--preset--font-family--playwrite-de-grund)",
+					"fontWeight": "400",
+					"lineHeight": "1.5"
+				},
+				"color": {
+					"text": "var(--wp--preset--color--heading)"
+				}
+			},
+			"h1": {
+				"typography": {
+					"lineHeight": "1.5"
+				}
+			},
+			"h2": {
+				"typography": {
+					"lineHeight": "1.5"
+				}
+			},
+			"link": {
+				"color": {
+					"text": "var(--wp--preset--color--contrast)"
+				},
+				"typography": {
+					"fontFamily": "var(--wp--preset--font-family--nunito)",
+					"textDecoration": "underline"
+				},
+				":hover": {
+					"color": {
+						"text": "var(--wp--preset--color--orange)"
+					},
+					"typography": {
+						"textDecoration": "underline"
+					}
+				}
+			},
+			"button": {
+				"color": {
+					"background": "var(--wp--preset--color--primary-light)",
+					"text": "var(--wp--preset--color--accent)"
+				},
+				":hover": {
+					"color": {
+						"background": "var(--wp--preset--color--primary-light)",
+						"text": "var(--wp--preset--color--accent)"
+					}
+				},
+				"typography": {
+					"fontFamily": "var(--wp--preset--font-family--nunito)"
+				}
+			},
+			"caption": {
+				"typography": {
+					"fontFamily": "var(--wp--preset--font-family--nunito)"
+				}
+			}
+		},
+		"typography": {
+			"fontFamily": "var(--wp--preset--font-family--nunito)"
+		},
+		"color": {
+			"background": "var(--wp--preset--color--base)",
+			"text": "var(--wp--preset--color--contrast)"
+		}
+	}
+}

@@ -1,0 +1,1560 @@
+/*
+Theme Name: HäuselGrundschule (Emerge)
+Template: emerge-preschool
+Description: Child theme of Emerge Preschool for the HäuselGrundschule Zuzenhausen. Replaces the theme's English demo content with the school's own header, footer, menus and German labels.
+Version: 1.9.4
+Requires at least: 6.3
+Requires PHP: 7.4
+Text Domain: haeusel-emerge
+License: GNU General Public License v2 or later
+License URI: http://www.gnu.org/licenses/gpl-2.0.html
+*/
+
+/*
+ * Homepage title banner (inc/hero-banner.php): one random photo, full width, no
+ * text on it. Wide banner format; on phones a minimum height keeps it from
+ * becoming a sliver (the sides are cropped instead). A stripe in the four logo
+ * colours separates it from the welcome text below.
+ */
+/* Only the vertical margins: alignfull needs its negative side margins. */
+.haeusel-hero-banner {
+	margin-top: 0 !important;
+	margin-bottom: 0 !important;
+}
+
+/*
+ * At most 1680px wide, centred. The side margins stay the alignfull ones (negative
+ * root padding) until the screen is wider than that, then grow evenly.
+ */
+.haeusel-hero-banner.alignfull {
+	max-width: 1680px;
+	margin-left: max(calc(var(--wp--style--root--padding-left) * -1), calc((100% - 1680px) / 2)) !important;
+	margin-right: max(calc(var(--wp--style--root--padding-right) * -1), calc((100% - 1680px) / 2)) !important;
+}
+
+/* Inside a container without root padding (page templates' <main>) there is nothing to pull out of: no negative margins, or the page scrolls sideways. */
+:not(.has-global-padding) > .haeusel-hero-banner.alignfull {
+	margin-left: max(0px, calc((100% - 1680px) / 2)) !important;
+	margin-right: max(0px, calc((100% - 1680px) / 2)) !important;
+}
+
+/* Rounded only once the banner stops at 1680px and has white space beside it. */
+.haeusel-hero-banner {
+	overflow: hidden;
+}
+
+@media (min-width: 1681px) {
+	.haeusel-hero-banner {
+		border-radius: 10px;
+	}
+}
+
+/* Every image in page/post content has rounded corners (emoji excepted; the banner rounds as a whole). */
+:where(.wp-block-post-content, .wp-block-post-featured-image) img:not(.emoji, .haeusel-hero-banner__image) {
+	border-radius: 10px;
+}
+
+.haeusel-hero-banner__image {
+	display: block;
+	width: 100%;
+	height: auto;
+	aspect-ratio: 1920 / 500;
+	min-height: 170px;
+	max-height: 520px;
+	object-fit: cover;
+}
+
+.haeusel-hero-banner::after {
+	content: "";
+	display: block;
+	height: 12px;
+	background: linear-gradient(90deg,
+		var(--wp--preset--color--primary) 0 25%,
+		var(--wp--preset--color--light-blue) 25% 50%,
+		var(--wp--preset--color--orange) 50% 75%,
+		var(--wp--preset--color--highlight) 75% 100%);
+}
+
+/* Pages, posts, archives, search, 404: flatter banner, so the content starts sooner. */
+.haeusel-hero-banner.is-page-banner .haeusel-hero-banner__image {
+	aspect-ratio: 1920 / 360;
+	min-height: 120px;
+	max-height: 380px;
+}
+
+/* Page title below the banner, on white, aligned with the text. */
+.haeusel-page-title {
+	font-size: clamp(2rem, 4.5vw, 3.25rem) !important;
+	line-height: 1.25 !important;
+	margin-top: 0;
+	margin-bottom: 0;
+	overflow-wrap: anywhere;
+	hyphens: auto;
+}
+
+/* Hero heading: the theme's fixed 7rem is far too big for German words on small screens. */
+.haeusel-hero-title {
+	font-size: clamp(2.25rem, 5.5vw, 4.25rem) !important;
+	line-height: 1.2 !important;
+	overflow-wrap: anywhere;
+	hyphens: auto;
+}
+
+/* Logo (SVG from the theme, see patterns/site-logo.php). It contains the school's name, so it needs width. */
+.haeusel-logo.wp-block-image {
+	margin: 0;
+	flex-shrink: 0;
+}
+
+.haeusel-logo :is(img, svg) {
+	display: block;
+	width: clamp(250px, 27.5vw, 350px);
+	height: auto;
+}
+
+.site-footer .haeusel-logo :is(img, svg) {
+	width: 260px;
+	max-width: 100%;
+}
+
+/* Header: let the long German menu wrap cleanly. */
+
+.site-header .wp-block-navigation {
+	row-gap: 0.5rem;
+}
+
+/* Top-level entries of the menu bar (not the burger overlay): larger, in the school's handwriting font. */
+.site-header .wp-block-navigation__responsive-container:not(.is-menu-open) .wp-block-navigation__container > .wp-block-navigation-item > .wp-block-navigation-item__content {
+	font-family: var(--wp--preset--font-family--playwrite-de-grund);
+	font-size: 1rem;
+}
+
+/* "Termine" button: a little apart from the menu; on small phones there is no room for it. */
+.site-header .wp-block-buttons {
+	margin-left: 1.5rem;
+}
+
+@media (max-width: 449px) {
+	.site-header .wp-block-buttons {
+		display: none;
+	}
+}
+
+/* Wherever the menu is a burger (core below 600px, ours up to 1199px), it sits at the far right. */
+@media (max-width: 1199px) {
+	.site-header .wp-block-navigation {
+		order: 3;
+	}
+}
+
+.site-header .wp-block-navigation__submenu-container {
+	min-width: 16rem;
+}
+
+/* Gallery: an incomplete last row keeps the column width instead of stretching. */
+.haeusel-gallery.wp-block-gallery.has-nested-images figure.wp-block-image {
+	flex-grow: 0;
+}
+
+/* Gallery: same height for every tile, regardless of the photo's proportions. */
+.haeusel-gallery.wp-block-gallery.has-nested-images figure.wp-block-image img {
+	aspect-ratio: 4 / 3;
+	object-fit: cover;
+	border-radius: 10px;
+}
+
+/* Audio players fill their column. */
+.haeusel-audio audio {
+	width: 100%;
+}
+
+/* Post cards on the homepage (posts have no featured images). */
+.haeusel-post-card {
+	border-top: 4px solid var(--wp--preset--color--highlight);
+	border-radius: 10px;
+	box-shadow: 0 6px 24px rgba(64, 64, 64, 0.1);
+	height: 100%;
+	transition: box-shadow 0.15s ease-in-out, transform 0.15s ease-in-out;
+}
+
+/* Card titles: a step below "large", more air between lines (the block sets line-height inline). */
+.haeusel-post-card .wp-block-post-title {
+	font-size: clamp(1.5rem, 1.5rem + ((1vw - 0.2rem) * 0.3), 1.75rem) !important;
+	line-height: 1.4 !important;
+}
+
+/* Hover feedback for the cards (their titles carry no underline). */
+.haeusel-post-card:hover,
+.haeusel-post-card:focus-within {
+	box-shadow: 0 10px 30px rgba(64, 64, 64, 0.18);
+	transform: translateY(-2px);
+}
+
+/* Header button must never be squeezed (it collapsed to one letter per line on phones). */
+.site-header .wp-block-buttons,
+.site-header .wp-block-button {
+	flex-shrink: 0;
+	white-space: nowrap;
+}
+
+@media (max-width: 600px) {
+	.site-header .haeusel-logo :is(img, svg) {
+		width: 220px;
+	}
+
+	.site-header .wp-block-button__link {
+		padding: 0.5rem 0.9rem !important;
+	}
+}
+
+/* Small phones: the "Termine" button is hidden, so the logo may take more room. */
+@media (max-width: 449px) {
+	.site-header .haeusel-logo :is(img, svg) {
+		width: 60vw;
+	}
+}
+
+/* Burger icon (see functions.php): lighter grey, a little smaller. */
+.site-header .wp-block-navigation__responsive-container-open svg {
+	stroke: #8d8d8d;
+	scale: 75%;
+	transform-origin: right center;
+}
+
+/* Mobile menu overlay: left-aligned, top-level entries bold, sub-pages indented. */
+.wp-block-navigation__responsive-container.is-menu-open {
+	--navigation-layout-justification-setting: flex-start;
+	--navigation-layout-justify: flex-start;
+}
+
+.wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__responsive-container-content,
+.wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__container,
+.wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation-item,
+.wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__submenu-container {
+	align-items: flex-start !important;
+	text-align: left;
+}
+
+/*
+ * Overlay hierarchy: top-level entries large in the school's handwriting font, each
+ * group marked by a logo colour (same order as the banner stripe); sub-pages compact
+ * in Nunito, hanging off a thin line in the group's colour. Active group in its colour, active sub-page underlined.
+ */
+.wp-block-navigation__responsive-container.is-menu-open {
+	--haeusel-nav-color: var(--wp--preset--color--primary);
+	background-color: var(--wp--preset--color--base) !important;
+	border-top: 12px solid transparent;
+	border-image: linear-gradient(90deg,
+		var(--wp--preset--color--primary) 0 25%,
+		var(--wp--preset--color--light-blue) 25% 50%,
+		var(--wp--preset--color--orange) 50% 75%,
+		var(--wp--preset--color--highlight) 75% 100%) 1;
+}
+
+.wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__container {
+	gap: 1.4rem !important;
+}
+
+.site-header .wp-block-navigation__container > .wp-block-navigation-item:nth-child(4n+1) { --haeusel-nav-color: var(--wp--preset--color--primary); --haeusel-nav-light: var(--wp--preset--color--primary-light); }
+.site-header .wp-block-navigation__container > .wp-block-navigation-item:nth-child(4n+2) { --haeusel-nav-color: var(--wp--preset--color--light-blue); --haeusel-nav-light: var(--wp--preset--color--light-blue-light); }
+.site-header .wp-block-navigation__container > .wp-block-navigation-item:nth-child(4n+3) { --haeusel-nav-color: var(--wp--preset--color--orange); --haeusel-nav-light: var(--wp--preset--color--orange-light); }
+.site-header .wp-block-navigation__container > .wp-block-navigation-item:nth-child(4n+4) { --haeusel-nav-color: var(--wp--preset--color--highlight); --haeusel-nav-light: var(--wp--preset--color--highlight-light); }
+
+.wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__container > .wp-block-navigation-item > .wp-block-navigation-item__content {
+	display: flex;
+	align-items: center;
+	gap: 0.6em;
+	padding: 0 !important;
+	font-family: var(--wp--preset--font-family--playwrite-de-grund);
+	font-size: 1.6rem;
+	font-weight: 400;
+	line-height: 1.3;
+}
+
+/* Colour dot before each top-level entry. */
+.wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__container > .wp-block-navigation-item > .wp-block-navigation-item__content::before {
+	content: "";
+	flex: none;
+	width: 0.45em;
+	height: 0.45em;
+	border-radius: 3px;
+	background-color: var(--haeusel-nav-color);
+	rotate: -8deg;
+}
+
+.wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__submenu-container {
+	margin: 0.6rem 0 0 0.2rem !important;
+	padding: 0 0 0 1.1rem !important;
+	gap: 0 !important;
+	border-left: 3px solid var(--haeusel-nav-color) !important;
+}
+
+.wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__submenu-container .wp-block-navigation-item__content {
+	padding: 0.3rem 0 !important;
+	font-size: 1.125rem; /* 18px */
+	line-height: 1.35;
+}
+
+/* Active: top-level entry in the group's colour; active sub-page grey and underlined. */
+.wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__container > :is(.current-menu-item, .current-menu-ancestor) > .wp-block-navigation-item__content,
+.wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__container > .wp-block-navigation-item > .wp-block-navigation-item__content[aria-current="page"] {
+	color: var(--haeusel-nav-color) !important; /* contrast pending, see bitv.md N3 */
+}
+
+.wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__submenu-container .wp-block-navigation-item__content:is([aria-current="page"], .current-menu-item > *) {
+	color: var(--wp--preset--color--contrast) !important;
+	text-decoration: underline !important;
+	text-decoration-thickness: 3px !important;
+	text-decoration-color: var(--haeusel-nav-color) !important;
+	text-underline-offset: 0.2em;
+}
+
+/* Overlay extras (inc/mobile-nav.php): Termine button and contact, only in the open overlay. */
+.haeusel-nav-extras {
+	display: none;
+}
+
+.wp-block-navigation__responsive-container.is-menu-open .haeusel-nav-extras {
+	display: block;
+	order: 4; /* the menu list carries order: 3 (header rule for the burger) */
+	width: 100%;
+	box-sizing: border-box;
+	margin-top: 2.5rem;
+	padding: 1.5rem 0 2rem;
+	border-top: 1px solid var(--wp--preset--color--outline);
+	font-size: 0.95rem;
+	line-height: 1.6;
+}
+
+.haeusel-nav-extras .wp-block-button__link {
+	display: inline-block;
+	margin-bottom: 1.25rem;
+	padding: 0.6rem 1.6rem;
+	border-radius: 5px;
+	font-size: 1.25rem;
+}
+
+.haeusel-nav-extras p {
+	margin: 0;
+}
+
+.haeusel-nav-extras p a {
+	text-decoration: none;
+}
+
+/* Accordion (only with JS, class set by inc/mobile-nav.php). */
+.haeusel-nav-toggle {
+	display: none;
+}
+
+.haeusel-nav-accordion .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__container > .has-child {
+	display: grid !important;
+	grid-template-columns: auto auto;
+	justify-content: start;
+	align-items: center;
+	column-gap: 0.5rem;
+}
+
+.haeusel-nav-accordion .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__container > .has-child > .wp-block-navigation__submenu-container {
+	grid-column: 1 / -1;
+}
+
+.haeusel-nav-accordion .wp-block-navigation__responsive-container.is-menu-open .haeusel-nav-toggle {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 44px;
+	height: 2rem;
+	padding: 0;
+	border: 0;
+	background: none;
+	color: var(--wp--preset--color--contrast);
+	cursor: pointer;
+}
+
+.haeusel-nav-toggle svg {
+	transition: rotate 0.3s ease;
+}
+
+.haeusel-open > .haeusel-nav-toggle svg {
+	rotate: 180deg;
+}
+
+.haeusel-nav-accordion .wp-block-navigation__responsive-container.is-menu-open .has-child:not(.haeusel-open) > .wp-block-navigation__submenu-container {
+	display: none !important;
+}
+
+/* Collapsed groups sit closer together. */
+.haeusel-nav-accordion .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__container {
+	gap: 0.9rem !important;
+}
+
+/* Core's own submenu arrow is not used in the overlay. */
+.haeusel-nav-accordion .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__submenu-icon {
+	display: none !important;
+}
+
+/*
+ * Images from the classic editor (img.alignleft / alignright / aligncenter inside a
+ * paragraph). The block theme only floats aligned elements that are direct children
+ * of a layout container, so these sat in the text line like a big letter. Floated
+ * images take at most half the width; on phones they stand above the text.
+ */
+.wp-block-post-content img.alignleft {
+	float: left;
+	margin: 0.4em 1.5em 1em 0;
+}
+
+.wp-block-post-content img.alignright {
+	float: right;
+	margin: 0.4em 0 1em 1.5em;
+}
+
+.wp-block-post-content :is(img.alignleft, img.alignright) {
+	max-width: 50%;
+	height: auto;
+}
+
+.wp-block-post-content img.aligncenter {
+	display: block;
+	margin: 1em auto;
+	height: auto;
+}
+
+/* Classic [caption] figures carry an inline pixel width (e.g. 1192px): never wider than the column. */
+.wp-block-post-content .wp-caption {
+	max-width: 100%;
+}
+
+.wp-block-post-content .wp-caption img {
+	max-width: 100%;
+	height: auto;
+}
+
+/* A floated image must not hang out below the end of the content. */
+.wp-block-post-content::after {
+	content: "";
+	display: table;
+	clear: both;
+}
+
+@media (max-width: 480px) {
+	.wp-block-post-content :is(img.alignleft, img.alignright) {
+		float: none;
+		display: block;
+		max-width: 100%;
+		margin: 0.5em auto 1em;
+	}
+}
+
+/* Media & Text: the text starts level with the top of the image, not 18px below it. */
+.wp-block-media-text__content > :first-child {
+	margin-top: 0;
+}
+
+/*
+ * Phones: a quote kept the browser's 40px blockquote margins on top of Emerge's
+ * 4rem text indent, which squeezed it into a narrow column. Stacked Media & Text
+ * blocks align their text with the image edge instead of indenting it by 8%.
+ */
+@media (max-width: 600px) {
+	body .wp-block-quote {
+		margin-inline: 0;
+	}
+
+	body .wp-block-quote :is(p, cite) {
+		margin-left: 3rem;
+	}
+
+	body .wp-block-media-text.is-stacked-on-mobile > .wp-block-media-text__content {
+		padding-inline: 0;
+	}
+}
+
+/* The parent colours quote citations with "primary"; light turquoise text on white is unreadable. */
+.wp-block-quote cite {
+	color: var(--wp--preset--color--secondary);
+}
+
+/*
+ * Links: text grey and underlined (colour alone must not mark a link); on hover every
+ * text link turns logo orange. Navigation entries stay without underline. No
+ * underlines on buttons and post titles: buttons darken slightly on hover, post cards lift.
+ */
+/* Footer: plain link lists without underline, bullets or indent (hover still turns orange). */
+.site-footer a:where(:not(.wp-element-button)) {
+	text-decoration: none;
+}
+
+.site-footer ul.wp-block-list {
+	padding-left: 0;
+	list-style: none;
+	line-height: 1.4;
+}
+
+/* Tight lines inside an entry, clear gaps between entries: a wrapped link reads as one. */
+.site-footer ul.wp-block-list > li + li {
+	margin-top: 0.7em;
+}
+
+/* Text links fade to their hover colour (buttons keep their own transitions). */
+a:where(:not(.wp-element-button, .wp-block-button__link, .cli-plugin-button)) {
+	transition: color 0.3s ease, text-decoration-color 0.3s ease;
+}
+
+/* "body" lifts this above block-level link colours (.wp-elements-* / navigation). */
+body a:where(:not(.wp-element-button, .wp-block-button__link, .cli-plugin-button)):hover,
+body a:where(:not(.wp-element-button, .wp-block-button__link, .cli-plugin-button)):focus-visible {
+	color: var(--wp--preset--color--orange) !important;
+	text-decoration-color: currentColor;
+}
+
+/*
+ * On logo-coloured surfaces (and the cookie bar) orange text would all but vanish
+ * (1.1–1.5:1): keep the link grey there and thicken the underline instead.
+ */
+body :is(.has-primary-background-color, .has-highlight-background-color, .has-orange-background-color, .has-light-blue-background-color, #cookie-law-info-bar) a:where(:not(.wp-element-button, .wp-block-button__link, .cli-plugin-button)):hover,
+body :is(.has-primary-background-color, .has-highlight-background-color, .has-orange-background-color, .has-light-blue-background-color, #cookie-law-info-bar) a:where(:not(.wp-element-button, .wp-block-button__link, .cli-plugin-button)):focus-visible {
+	color: var(--wp--preset--color--contrast) !important;
+	text-decoration-line: underline;
+	text-decoration-thickness: 3px;
+}
+
+.wp-block-navigation a,
+.wp-block-navigation a:hover {
+	text-decoration: none;
+}
+
+.wp-element-button,
+.wp-block-button__link,
+.wp-element-button:hover,
+.wp-block-button__link:hover,
+.wp-block-post-title a,
+.wp-block-post-title a:hover {
+	text-decoration: none !important;
+}
+
+
+/* Playwrite DE Grund only exists up to weight 400: never let the browser fake a bold. */
+.has-playwrite-de-grund-font-family,
+.has-playwrite-de-grund-font-family strong,
+.has-playwrite-de-grund-font-family b,
+:is(h1, h2, h3, h4, h5, h6) strong {
+	font-weight: 400;
+	font-synthesis: none;
+}
+
+/*
+ * No pure black anywhere. Core forces #000 text in light cover blocks (the footer
+ * is one) and uses its own greys for the image zoom button and form borders.
+ */
+.wp-block-cover.is-light .wp-block-cover__inner-container,
+.wp-block-cover-image.is-light .wp-block-cover__inner-container {
+	color: var(--wp--preset--color--contrast);
+}
+
+/* Image zoom button: core sets rgba(90,90,90,.25) with :not() chains, so match them. */
+.wp-lightbox-container button.lightbox-trigger,
+.wp-lightbox-container button.lightbox-trigger:hover,
+.wp-lightbox-container button.lightbox-trigger:focus,
+.wp-lightbox-container button.lightbox-trigger:not(:hover):not(:active):not(.has-background) {
+	background-color: rgba(64, 64, 64, 0.6);
+}
+
+/* Old tables with border="1" get the browser's grey: use the light theme grey. */
+table[border],
+table[border] th,
+table[border] td {
+	border-color: var(--wp--preset--color--outline);
+}
+
+.wp-block-search__input,
+.wp-block-search .wp-block-search__inside-wrapper,
+input[type="text"],
+input[type="email"],
+input[type="search"],
+input[type="tel"],
+textarea,
+select {
+	border-color: var(--wp--preset--color--contrast);
+}
+
+/*
+ * Light variants of the logo colours (theme.json: primary-light, highlight-light,
+ * orange-light, light-blue-light = 22 % colour on white) for surfaces and hovers.
+ * Grey text on them is well above 4.5:1.
+ */
+
+/* Overview tiles (pages 105, 246, 111): query loop of child pages as coloured, fully clickable tiles. Light surface, full logo colour on hover/focus. */
+.haeusel-tiles .wp-block-post-template {
+	gap: var(--wp--preset--spacing--50);
+}
+
+.haeusel-tiles .wp-block-post-template > li {
+	background-color: var(--haeusel-tile-light);
+	transition: rotate 0.3s ease, background-color 0.3s ease;
+	position: relative;
+	box-sizing: border-box;
+	color: var(--wp--preset--color--contrast);
+	border-radius: 10px;
+	padding: var(--wp--preset--spacing--50);
+}
+
+.haeusel-tiles .wp-block-post-template > li:nth-child(4n+1) { --haeusel-tile: var(--wp--preset--color--primary); --haeusel-tile-light: var(--wp--preset--color--primary-light); }
+.haeusel-tiles .wp-block-post-template > li:nth-child(4n+2) { --haeusel-tile: var(--wp--preset--color--highlight); --haeusel-tile-light: var(--wp--preset--color--highlight-light); }
+.haeusel-tiles .wp-block-post-template > li:nth-child(4n+3) { --haeusel-tile: var(--wp--preset--color--orange); --haeusel-tile-light: var(--wp--preset--color--orange-light); }
+.haeusel-tiles .wp-block-post-template > li:nth-child(4n+4) { --haeusel-tile: var(--wp--preset--color--light-blue); --haeusel-tile-light: var(--wp--preset--color--light-blue-light); }
+
+.haeusel-tiles .wp-block-post-title {
+	margin-top: 0;
+	margin-bottom: var(--wp--preset--spacing--30);
+	font-size: var(--wp--preset--font-size--medium);
+	font-family: var(--wp--preset--font-family--playwrite-de-grund);
+	font-weight: 400;
+	overflow-wrap: anywhere;
+	hyphens: auto;
+}
+
+.haeusel-tiles .wp-block-post-title a,
+.haeusel-tiles .wp-block-post-title a:visited {
+	color: var(--wp--preset--color--contrast);
+	text-decoration: none;
+}
+
+.haeusel-tiles .wp-block-post-title a::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	border-radius: inherit;
+}
+
+.haeusel-tiles .wp-block-post-excerpt,
+.haeusel-tiles .wp-block-post-excerpt__excerpt {
+	margin: 0;
+	font-size: var(--wp--preset--font-size--small);
+	color: var(--wp--preset--color--contrast);
+}
+
+/* !important is needed: it beats the global orange link hover and core's `.wp-block-post-title a:hover { text-decoration: none !important }`. */
+body .haeusel-tiles .wp-block-post-title a:is(:hover, :focus-visible) {
+	color: var(--wp--preset--color--contrast) !important;
+	text-decoration: none !important;
+}
+
+.haeusel-tiles .wp-block-post-title a:focus,
+.haeusel-tiles .wp-block-post-title a:focus-visible {
+	outline: none;
+}
+
+
+.haeusel-tiles .wp-block-post-template > li:focus-within {
+	outline: 3px solid var(--wp--preset--color--contrast);
+	outline-offset: 3px;
+}
+
+@media (min-width: 601px) and (max-width: 1000px) {
+	.haeusel-tiles .wp-block-post-template {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+/* Burger menu below 1200px (the bar alone would fit from ~1030px, but logo and menu need air). */
+@media (min-width: 600px) and (max-width: 1199px) {
+	.site-header .wp-block-navigation__responsive-container-open:not(.always-shown) {
+		display: flex;
+	}
+	.site-header .wp-block-navigation__responsive-container:not(.hidden-by-default):not(.is-menu-open) {
+		display: none;
+	}
+}
+
+/*
+ * Homepage: three title-only tiles under "Wir über uns", leading to the overview
+ * pages. Same look as the overview tiles: logo-colour surface, grey text, whole tile
+ * clickable via the heading link, a slight tilt on hover/focus (the !important
+ * beats the global orange link hover).
+ */
+.haeusel-home-tiles {
+	margin-top: var(--wp--preset--spacing--70);
+	gap: var(--wp--preset--spacing--50);
+}
+
+.haeusel-home-tiles > .wp-block-heading {
+	position: relative;
+	margin: 0;
+	padding: var(--wp--preset--spacing--60) var(--wp--preset--spacing--50);
+	border-radius: 10px;
+	--haeusel-tile: var(--wp--preset--color--primary);
+	--haeusel-tile-light: var(--wp--preset--color--primary-light);
+	background-color: var(--haeusel-tile-light);
+	color: var(--wp--preset--color--contrast);
+	font-family: var(--wp--preset--font-family--playwrite-de-grund);
+	font-size: var(--wp--preset--font-size--large);
+	font-weight: 400;
+	text-align: center;
+	overflow-wrap: anywhere;
+	hyphens: auto;
+}
+
+.haeusel-home-tiles > .wp-block-heading:nth-child(3n+2) {
+	--haeusel-tile: var(--wp--preset--color--highlight);
+	--haeusel-tile-light: var(--wp--preset--color--highlight-light);
+}
+
+.haeusel-home-tiles > .wp-block-heading:nth-child(3n+3) {
+	--haeusel-tile: var(--wp--preset--color--orange);
+	--haeusel-tile-light: var(--wp--preset--color--orange-light);
+}
+
+
+
+.haeusel-home-tiles > .wp-block-heading a,
+.haeusel-home-tiles > .wp-block-heading a:visited {
+	color: var(--wp--preset--color--contrast);
+	font-family: inherit; /* links default to Nunito (theme.json) */
+	text-decoration: none;
+	outline: none;
+}
+
+.haeusel-home-tiles > .wp-block-heading a::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	border-radius: inherit;
+}
+
+body .haeusel-home-tiles > .wp-block-heading a:is(:hover, :focus-visible) {
+	color: var(--wp--preset--color--contrast) !important;
+	text-decoration: none !important;
+}
+
+.haeusel-home-tiles > .wp-block-heading:focus-within {
+	outline: 3px solid var(--wp--preset--color--contrast);
+	outline-offset: 3px;
+}
+
+@media (max-width: 600px) {
+	.haeusel-home-tiles {
+		grid-template-columns: 1fr !important;
+		gap: var(--wp--preset--spacing--40);
+	}
+
+	.haeusel-home-tiles > .wp-block-heading {
+		padding: var(--wp--preset--spacing--50);
+	}
+}
+
+/*
+ * Footer: the columns stack below 1200px already (core stacks them only below
+ * 782px), so the contact details and link lists never get squeezed.
+ */
+@media (max-width: 1199px) {
+	.site-footer .wp-block-columns {
+		flex-wrap: wrap !important;
+	}
+
+	.site-footer .wp-block-columns > .wp-block-column {
+		flex-basis: 100% !important;
+	}
+}
+
+/*
+ * News list (page 149, "Category Posts" widget): one bordered box per post in a
+ * responsive grid; border colours cycle through the four logo colours and the
+ * whole box is clickable.
+ */
+.cat-post-widget .category-posts-internal {
+	display: grid;
+	--haeusel-news-gap: var(--wp--preset--spacing--40);
+	/* At most three columns; fewer once a box would drop below 14rem. */
+	grid-template-columns: repeat(auto-fill, minmax(min(100%, max(14rem, (100% - 2 * var(--haeusel-news-gap)) / 3)), 1fr));
+	gap: var(--haeusel-news-gap);
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.cat-post-widget .category-posts-internal > .cat-post-item {
+	position: relative;
+	display: flex;
+	align-items: center;
+	box-sizing: border-box;
+	margin: 0;
+	padding: var(--wp--preset--spacing--40);
+	border: 3px solid var(--wp--preset--color--primary);
+	border-radius: 10px;
+	overflow-wrap: anywhere;
+	hyphens: auto;
+}
+
+.cat-post-widget .category-posts-internal > .cat-post-item:nth-child(4n+1) { --haeusel-tile: var(--wp--preset--color--primary); --haeusel-tile-light: var(--wp--preset--color--primary-light); }
+.cat-post-widget .category-posts-internal > .cat-post-item:nth-child(4n+2) { --haeusel-tile: var(--wp--preset--color--highlight); --haeusel-tile-light: var(--wp--preset--color--highlight-light); }
+.cat-post-widget .category-posts-internal > .cat-post-item:nth-child(4n+3) { --haeusel-tile: var(--wp--preset--color--orange); --haeusel-tile-light: var(--wp--preset--color--orange-light); }
+.cat-post-widget .category-posts-internal > .cat-post-item:nth-child(4n+4) { --haeusel-tile: var(--wp--preset--color--light-blue); --haeusel-tile-light: var(--wp--preset--color--light-blue-light); }
+
+/* Light surface; the border (same colour as the surface) turns to the full logo colour on hover. */
+.cat-post-widget .category-posts-internal > .cat-post-item {
+	background-color: var(--haeusel-tile-light);
+	border-color: var(--haeusel-tile-light);
+	transition: border-color 0.3s ease, rotate 0.3s ease;
+}
+
+.cat-post-widget .category-posts-internal > .cat-post-item:is(:hover, :focus-within) {
+	border-color: var(--haeusel-tile);
+	rotate: -2deg;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.cat-post-widget .category-posts-internal > .cat-post-item {
+		rotate: none !important;
+	}
+}
+
+.cat-post-widget .cat-post-title {
+	text-decoration: none;
+	text-wrap: balance;
+	font-weight: 700;
+}
+
+.cat-post-widget .cat-post-title::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	border-radius: inherit;
+}
+
+.cat-post-widget .cat-post-item:focus-within {
+	outline: 3px solid var(--wp--preset--color--contrast);
+	outline-offset: 3px;
+}
+
+/*
+ * Cookie "show again" tab (plugin cookie-law-info): never shown. The consent is
+ * reopened via the "Cookie-Einstellungen" link in the footer (functions.php).
+ */
+#cookie-law-info-again {
+	display: none !important;
+}
+
+/* Buttons and homepage tiles tilt slightly on hover/focus. */
+.wp-block-button__link,
+.wp-element-button,
+.haeusel-home-tiles > .wp-block-heading,
+.haeusel-tiles .wp-block-post-template > li {
+	transition: rotate 0.3s ease, background-color 0.3s ease;
+}
+
+.wp-block-button__link:is(:hover, :focus-visible),
+.wp-element-button:is(:hover, :focus-visible),
+.haeusel-home-tiles > .wp-block-heading:is(:hover, :focus-within),
+.haeusel-tiles .wp-block-post-template > li:is(:hover, :focus-within) {
+	rotate: -2deg;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.wp-block-button__link,
+	.wp-element-button,
+	.haeusel-home-tiles > .wp-block-heading,
+	.haeusel-tiles .wp-block-post-template > li {
+		rotate: none !important;
+	}
+}
+
+/*
+ * Footer: the cover block already has side padding (spacing 50); its inner container
+ * added the root padding (2.25rem) on top, so on phones the footer sat 36px further in
+ * than the content. Keep only the cover's padding.
+ */
+.site-footer .wp-block-cover__inner-container.has-global-padding {
+	padding-left: 0;
+	padding-right: 0;
+}
+
+/*
+ * Desktop menu bar: same colour system as the burger overlay. Each top-level entry
+ * has its group colour (order of the banner stripe): active entry in that colour,
+ * hover = underline in that colour. Dropdowns: white card with a colour edge on the left,
+ * compact entries, active sub-page grey with a colour underline.
+ */
+.site-header .wp-block-navigation__responsive-container:not(.is-menu-open) .wp-block-navigation__container > .wp-block-navigation-item > .wp-block-navigation-item__content {
+	text-decoration: underline transparent;
+	text-decoration-thickness: 3px;
+	text-underline-offset: 0.35em;
+	transition: color 0.3s ease, text-decoration-color 0.3s ease;
+}
+
+body .site-header .wp-block-navigation__responsive-container:not(.is-menu-open) .wp-block-navigation__container > .wp-block-navigation-item > .wp-block-navigation-item__content:is(:hover, :focus-visible) {
+	color: var(--wp--preset--color--contrast) !important;
+	text-decoration-color: var(--haeusel-nav-color) !important;
+}
+
+body .site-header .wp-block-navigation__responsive-container:not(.is-menu-open) .wp-block-navigation__container > :is(.current-menu-item, .current-menu-ancestor) > .wp-block-navigation-item__content,
+body .site-header .wp-block-navigation__responsive-container:not(.is-menu-open) .wp-block-navigation__container > .wp-block-navigation-item > .wp-block-navigation-item__content[aria-current="page"] {
+	color: var(--haeusel-nav-color) !important; /* contrast pending, see bitv.md N3 */
+}
+
+/* Dropdown card */
+.site-header .wp-block-navigation__responsive-container:not(.is-menu-open) .wp-block-navigation__submenu-container {
+	min-width: 17rem !important;
+	padding: 0.6rem 0 !important;
+	border: 0 !important;
+	border-left: 4px solid var(--haeusel-nav-color) !important;
+	border-radius: 0 10px 10px 0;
+	background-color: var(--wp--preset--color--base) !important;
+	box-shadow: 0 10px 30px rgba(64, 64, 64, 0.18);
+	margin-top: 0.4rem;
+}
+
+/* Keep the hover bridge between the bar entry and the card (no gap that closes it). */
+.site-header .wp-block-navigation__responsive-container:not(.is-menu-open) .wp-block-navigation__submenu-container::before {
+	content: "";
+	position: absolute;
+	left: 0;
+	right: 0;
+	top: -0.4rem;
+	height: 0.4rem;
+}
+
+.site-header .wp-block-navigation__responsive-container:not(.is-menu-open) .wp-block-navigation__submenu-container .wp-block-navigation-item__content {
+	padding: 0.45rem 1.4rem !important;
+	font-size: 1rem;
+	line-height: 1.35;
+	transition: background-color 0.2s ease;
+}
+
+body .site-header .wp-block-navigation__responsive-container:not(.is-menu-open) .wp-block-navigation__submenu-container .wp-block-navigation-item__content:is(:hover, :focus-visible) {
+	color: var(--wp--preset--color--contrast) !important;
+	background-color: var(--haeusel-nav-light);
+}
+
+body .site-header .wp-block-navigation__responsive-container:not(.is-menu-open) .wp-block-navigation__submenu-container .wp-block-navigation-item__content[aria-current="page"] {
+	color: var(--wp--preset--color--contrast) !important;
+	text-decoration: underline !important;
+	text-decoration-thickness: 3px !important;
+	text-decoration-color: var(--haeusel-nav-color) !important;
+	text-underline-offset: 0.2em;
+}
+
+/* Cookie bar "OK" button (colour comes from the plugin settings): light türkis like all buttons. */
+#cookie-law-info-bar .cli-plugin-button,
+#cookie-law-info-bar .cli-plugin-button:hover {
+	background-color: var(--wp--preset--color--primary-light) !important;
+	color: var(--wp--preset--color--contrast) !important;
+}
+
+/*
+ * Buttons and tiles: light surface, on hover/focus a 3px frame in the full logo
+ * colour (inset shadow, so nothing moves). --haeusel-full is the full colour that
+ * belongs to the light background.
+ */
+.wp-block-button__link,
+.wp-element-button { --haeusel-full: var(--wp--preset--color--primary); }
+.wp-block-button__link.has-highlight-light-background-color { --haeusel-full: var(--wp--preset--color--highlight); }
+.wp-block-button__link.has-orange-light-background-color { --haeusel-full: var(--wp--preset--color--orange); }
+.wp-block-button__link.has-light-blue-light-background-color { --haeusel-full: var(--wp--preset--color--light-blue); }
+.haeusel-home-tiles > .wp-block-heading,
+.haeusel-tiles .wp-block-post-template > li { --haeusel-full: var(--haeusel-tile); }
+
+.wp-block-button__link,
+.wp-element-button,
+.haeusel-home-tiles > .wp-block-heading,
+.haeusel-tiles .wp-block-post-template > li {
+	transition: rotate 0.3s ease, box-shadow 0.3s ease !important;
+}
+
+.wp-block-button__link:is(:hover, :focus-visible),
+.wp-element-button:is(:hover, :focus-visible),
+.haeusel-home-tiles > .wp-block-heading:is(:hover, :focus-within),
+.haeusel-tiles .wp-block-post-template > li:is(:hover, :focus-within) {
+	box-shadow: inset 0 0 0 3px var(--haeusel-full) !important;
+}
+
+/* Cookie bar OK button: same frame. */
+#cookie-law-info-bar .cli-plugin-button {
+	transition: box-shadow 0.3s ease;
+}
+
+#cookie-law-info-bar .cli-plugin-button:is(:hover, :focus-visible) {
+	box-shadow: inset 0 0 0 3px var(--wp--preset--color--primary) !important;
+}
+
+/* Termin-Liste: Titel bleibt grau bei Hover (nur Rahmen + Rotation) */
+body .cat-post-widget .cat-post-item .cat-post-title,
+body .cat-post-widget .cat-post-item:is(:hover, :focus-within) .cat-post-title,
+body .cat-post-widget .cat-post-item .cat-post-title:is(:hover, :focus-visible) {
+	color: var(--wp--preset--color--contrast) !important;
+}
+
+/*
+ * Listen im Inhalt (Block-Listen und alte Classic-Listen ohne .wp-block-list):
+ * Punkte hellblau, Ziffern fett in Türkis. Navigation und Widgets ausgenommen.
+ */
+.wp-block-list li::marker,
+.wp-block-post-content ul:not(nav ul, .cat-post-widget ul, .wp-block-navigation ul) > li::marker {
+	color: var(--wp--preset--color--light-blue);
+}
+
+ol.wp-block-list > li::marker,
+.wp-block-post-content ol:not(nav ol, .wp-block-navigation ol) > li::marker {
+	font-weight: 800;
+	color: var(--wp--preset--color--primary);
+}
+
+/*
+ * Logo animation (logo is inline SVG, see haeusel_emerge_inline_logo()).
+ * Intro: the building blocks drop in one after another, then the name fades in.
+ * On every page load (class set in <head>), only in the header.
+ * Hover/focus: the tower wobbles as if nudged.
+ */
+.haeusel-logo-svg {
+	overflow: visible; /* the roof hops above the viewBox; don't clip it */
+}
+
+.haeusel-logo-svg path {
+	transform-box: fill-box;
+	transform-origin: 50% 100%;
+}
+
+.haeusel-logo-intro .site-header .haeusel-logo-svg :is(.haeusel-logo-arch, .haeusel-logo-roof, .haeusel-logo-orange, .haeusel-logo-yellow) {
+	animation: haeusel-logo-drop 0.75s cubic-bezier(0.3, 0.7, 0.4, 1) both;
+}
+.haeusel-logo-intro .site-header .haeusel-logo-roof   { animation-delay: 0.18s !important; }
+.haeusel-logo-intro .site-header .haeusel-logo-orange { animation-delay: 0.36s !important; }
+.haeusel-logo-intro .site-header .haeusel-logo-yellow { animation-delay: 0.54s !important; }
+.haeusel-logo-intro .site-header .haeusel-logo-svg .haeusel-logo-word {
+	animation: haeusel-logo-fade 0.5s ease-out 0.9s both;
+}
+
+@keyframes haeusel-logo-drop {
+	0%   { transform: translateY(-120%); opacity: 0; }
+	55%  { transform: translateY(0); opacity: 1; }
+	72%  { transform: translateY(-10%); }
+	88%  { transform: translateY(0); }
+	94%  { transform: translateY(-3%); }
+	100% { transform: translateY(0); }
+}
+
+@keyframes haeusel-logo-fade {
+	from { opacity: 0; transform: translateX(-6px); }
+	to   { opacity: 1; transform: none; }
+}
+
+.haeusel-logo a:is(:hover, :focus-visible) .haeusel-logo-svg :is(.haeusel-logo-arch, .haeusel-logo-yellow) {
+	animation: haeusel-logo-wobble 0.6s ease-in-out;
+}
+.haeusel-logo a:is(:hover, :focus-visible) .haeusel-logo-svg .haeusel-logo-yellow { animation-delay: 0.1s; }
+.haeusel-logo a:is(:hover, :focus-visible) .haeusel-logo-svg .haeusel-logo-orange {
+	animation: haeusel-logo-tilt 0.7s ease-in-out 0.05s;
+}
+.haeusel-logo a:is(:hover, :focus-visible) .haeusel-logo-svg .haeusel-logo-roof {
+	animation: haeusel-logo-hop 0.6s ease-in-out 0.08s;
+}
+
+@keyframes haeusel-logo-wobble {
+	25% { transform: rotate(-3deg); }
+	50% { transform: rotate(2.5deg); }
+	75% { transform: rotate(-1deg); }
+}
+
+@keyframes haeusel-logo-tilt {
+	25% { transform: rotate(-9deg); }
+	55% { transform: rotate(6deg); }
+	80% { transform: rotate(-2deg); }
+}
+
+@keyframes haeusel-logo-hop {
+	30% { transform: translateY(-18%) rotate(-3deg); }
+	60% { transform: translateY(0) rotate(2deg); }
+	80% { transform: translateY(-4%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.haeusel-logo-svg path {
+		animation: none !important;
+	}
+}
+
+/*
+ * Text-Kacheln: eine Gruppe (Raster) mit der Klasse "haeusel-text-tiles" stellt ihre
+ * Absätze als Kacheln dar, Farben reihum wie bei den Übersichtskacheln.
+ * Im Editor: Gruppe > Raster, zusätzliche CSS-Klasse "haeusel-text-tiles".
+ */
+.haeusel-text-tiles {
+	gap: var(--wp--preset--spacing--30, 1.25rem);
+	margin-block: var(--wp--preset--spacing--40, 2rem);
+}
+
+.haeusel-text-tiles > * {
+	--haeusel-tile: var(--wp--preset--color--primary);
+	--haeusel-tile-light: var(--wp--preset--color--primary-light);
+	margin: 0 !important;
+	padding: 1.5rem 1.6rem;
+	border-radius: 10px;
+	background: var(--haeusel-tile-light);
+}
+
+.haeusel-text-tiles > :nth-child(4n+2) {
+	--haeusel-tile: var(--wp--preset--color--highlight);
+	--haeusel-tile-light: var(--wp--preset--color--highlight-light);
+}
+.haeusel-text-tiles > :nth-child(4n+3) {
+	--haeusel-tile: var(--wp--preset--color--orange);
+	--haeusel-tile-light: var(--wp--preset--color--orange-light);
+}
+.haeusel-text-tiles > :nth-child(4n+4) {
+	--haeusel-tile: var(--wp--preset--color--light-blue);
+	--haeusel-tile-light: var(--wp--preset--color--light-blue-light);
+}
+
+/* Desktop-Dropdowns links unter ihrem Menüpunkt ausrichten (Core richtet bei
+   rechtsbündiger Navigation rechts aus). */
+@media (min-width: 1200px) {
+	.site-header .wp-block-navigation__container > .wp-block-navigation-item > .wp-block-navigation__submenu-container {
+		left: 0 !important;
+		right: auto !important;
+	}
+}
+
+/* "Weiterlesen" in den Beitragskarten: kleiner Button, Türkis hell, gleicher Hover. */
+body a.wp-block-post-excerpt__more-link,
+body a.wp-block-post-excerpt__more-link:visited {
+	--haeusel-full: var(--wp--preset--color--primary);
+	display: inline-block;
+	padding: 0.35rem 1.1rem;
+	border-radius: 5px;
+	background: var(--wp--preset--color--primary-light);
+	color: var(--wp--preset--color--contrast) !important;
+	font-family: var(--wp--preset--font-family--playwrite-de-grund, "Playwrite DE Grund", cursive);
+	font-size: 1rem;
+	line-height: 1.8;
+	text-decoration: none !important;
+	transition: rotate 0.3s ease, box-shadow 0.3s ease;
+}
+
+body a.wp-block-post-excerpt__more-link:is(:hover, :focus-visible) {
+	rotate: -2deg;
+	box-shadow: inset 0 0 0 3px var(--haeusel-full);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	body a.wp-block-post-excerpt__more-link { rotate: none !important; }
+}
+
+/* Beitragskarten: "Weiterlesen" immer unten, über alle Karten einer Reihe bündig. */
+.haeusel-post-card { height: 100%; }
+.haeusel-post-card > .wp-block-post-excerpt {
+	flex: 1 1 auto;
+	display: flex;
+	flex-direction: column;
+}
+.haeusel-post-card .wp-block-post-excerpt__more-text {
+	margin-top: auto !important;
+	padding-top: 1rem;
+}
+
+/* Buttons haben nie einen Schatten (nur der 3px-Rahmen beim Hover, siehe oben). */
+.wp-block-button__link,
+.wp-element-button,
+#cookie-law-info-bar .cli-plugin-button,
+a.wp-block-post-excerpt__more-link {
+	box-shadow: none !important;
+}
+
+/* Footer: max. 1680px breit wie das Hero-Banner, darüber oben abgerundet. */
+.site-footer > .wp-block-cover {
+	max-width: 1680px;
+	margin-left: auto !important;
+	margin-right: auto !important;
+}
+
+@media (min-width: 1681px) {
+	.site-footer > .wp-block-cover {
+		border-radius: 10px 10px 0 0;
+		overflow: hidden;
+	}
+}
+
+/* Footer-Inhalt so breit wie der Header-Inhalt (wide size 1400px statt content size). */
+.site-footer .wp-block-cover__inner-container > .has-global-padding,
+.site-footer .wp-block-cover__inner-container > .has-global-padding > :where(:not(.alignleft):not(.alignright):not(.alignfull)) {
+	max-width: var(--wp--style--global--wide-size) !important;
+}
+
+/* Footer: ausgewogene Zeilenumbrüche. */
+.site-footer {
+	text-wrap: balance;
+}
+
+
+/*
+ * Scrollbar: türkiser Griff auf weißer Spur, ohne Pfeile.
+ * Chrome/Edge/Safari: ::-webkit-scrollbar (nur so lassen sich die Pfeile ausblenden;
+ * scrollbar-color würde dort die Webkit-Regeln abschalten). Firefox: scrollbar-color.
+ */
+::-webkit-scrollbar {
+	width: 12px;
+	height: 12px;
+}
+::-webkit-scrollbar-button {
+	display: none;
+	width: 0;
+	height: 0;
+}
+::-webkit-scrollbar-track {
+	background: var(--wp--preset--color--base);
+}
+::-webkit-scrollbar-thumb {
+	background: var(--wp--preset--color--primary);
+	border-radius: 6px;
+	border: 2px solid var(--wp--preset--color--base);
+}
+::-webkit-scrollbar-thumb:hover {
+	background: #2bb8b0;
+}
+
+@-moz-document url-prefix() {
+	html {
+		scrollbar-color: var(--wp--preset--color--primary) var(--wp--preset--color--base);
+	}
+}
+
+/*
+ * Link-Kacheln (z. B. Downloads): Text-Kacheln, deren Absatz ein Link ist.
+ * Ganze Kachel klickbar, Hover wie bei Buttons/Kacheln (3px Rahmen + Drehung).
+ */
+.haeusel-link-tiles > * {
+	position: relative;
+	display: flex;
+	align-items: center;
+	min-height: 5.5rem;
+	transition: rotate 0.3s ease, box-shadow 0.3s ease;
+}
+
+.haeusel-link-tiles > * a {
+	color: var(--wp--preset--color--contrast) !important;
+	text-decoration: none !important;
+	font-weight: 600;
+}
+
+.haeusel-link-tiles > * a::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	border-radius: inherit;
+}
+
+.haeusel-link-tiles > :is(:hover, :focus-within) {
+	rotate: -2deg;
+	box-shadow: inset 0 0 0 3px var(--haeusel-tile);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.haeusel-link-tiles > * { rotate: none !important; }
+}
+body .haeusel-link-tiles > * a:is(:hover, :focus, :focus-visible, :visited) {
+	color: var(--wp--preset--color--contrast) !important;
+}
+
+/* Text-/Link-Kacheln: höchstens 3 Spalten, damit die 4 Farben diagonal wechseln
+   und gleichfarbige Kacheln nicht untereinander stehen. */
+.haeusel-text-tiles.is-layout-grid {
+	grid-template-columns: repeat(auto-fill, minmax(max(16rem, calc((100% - 2 * var(--haeusel-tiles-gap, 1.25rem)) / 3)), 1fr)) !important;
+}
+
+/* Werte-Kacheln: Überschrift, Leitsatz, Liste in einer Kachel. */
+.haeusel-value-tiles > * > * { margin-block: 0 0.8rem; }
+.haeusel-value-tiles > * > :last-child { margin-bottom: 0; }
+.haeusel-value-tiles h3 { margin-top: 0 !important; }
+.haeusel-value-tiles ul { padding-left: 1.2rem; }
+.haeusel-value-tiles li + li { margin-top: 0.35em; }
+.haeusel-value-tiles li::marker { color: var(--haeusel-tile) !important; }
+
+/* Kachel-Überschriften als Link: grau, kein Underline, Hover in Kachelfarbe unterstrichen. */
+.haeusel-value-tiles h3 a {
+	font-family: inherit !important;
+	font-size: inherit;
+	font-weight: inherit;
+	color: inherit !important;
+	text-decoration: none;
+}
+body .haeusel-value-tiles h3 a:is(:hover, :focus-visible) {
+	color: inherit !important;
+	text-decoration: underline 3px var(--haeusel-tile);
+	text-underline-offset: 0.2em;
+}
+.haeusel-value-tiles img {
+	display: block;
+	max-width: 100%;
+	height: auto;
+	mix-blend-mode: multiply;
+}
+
+/* Verlinkte Kachel-Überschriften dauerhaft unterstrichen (Kachelfarbe), Hover dicker;
+   externe Links mit kleinem Pfeil. */
+body .haeusel-value-tiles h3 a {
+	text-decoration: underline 2px var(--haeusel-tile) !important;
+	text-underline-offset: 0.2em;
+	transition: text-decoration-thickness 0.2s ease;
+}
+body .haeusel-value-tiles h3 a:is(:hover, :focus-visible) {
+	text-decoration-thickness: 4px !important;
+}
+.haeusel-value-tiles h3 a[target="_blank"]::after {
+	content: " ↗";
+	font-size: 0.7em;
+	text-decoration: none;
+	display: inline-block;
+	margin-left: 0.15em;
+}
+
+/* Bilder in Kacheln ohne Rundung (z. B. Logos). */
+.haeusel-text-tiles img {
+	border-radius: 0 !important;
+}
+
+/* Kacheln mit 4 Spalten (z. B. Klasse 1–4), darunter wie gewohnt umbrechend. */
+.haeusel-text-tiles.haeusel-tiles-4.is-layout-grid {
+	grid-template-columns: repeat(auto-fill, minmax(max(14rem, calc((100% - 3 * var(--haeusel-tiles-gap, 1.25rem)) / 4)), 1fr)) !important;
+}
+
+/* Hinweis-Kasten: ein hervorgehobener Satz in Gelb, für Kernaussagen im Fließtext.
+   Im Editor: Gruppe, zusätzliche CSS-Klasse "haeusel-callout". */
+.haeusel-callout {
+	margin-block: var(--wp--preset--spacing--40, 2rem) !important;
+	padding: 1.25rem 1.6rem;
+	border-radius: 10px;
+	background: var(--wp--preset--color--highlight-light);
+	font-size: 1.1em;
+}
+.haeusel-callout > * { margin-block: 0 !important; }
+.haeusel-callout > * + * { margin-top: 0.6rem !important; }
+
+/* Einleitungssatz etwas größer. */
+.haeusel-lead { font-size: 1.2em; }
+
+/* Hinweis-Kasten von Kacheln abheben: dauerhafter Rahmen in Vollton. */
+.haeusel-callout {
+	border: 3px solid var(--wp--preset--color--highlight);
+	background: var(--wp--preset--color--base);
+}
+
+/* Überschriften im Hinweis-Kasten ohne Extra-Abstand oben. */
+.haeusel-callout :is(h2, h3, h4) { margin-top: 0 !important; }
+
+/* Einzelbilder auf Textseiten nicht in voller Breite. */
+.wp-block-image.haeusel-img-medium img { max-width: min(100%, 520px); height: auto; }
+
+/* Ruhiger Hinweis-Kasten (z. B. Traueranzeige): grauer Rahmen statt Gelb. */
+.haeusel-callout.haeusel-callout-quiet { border-color: #9a9a9a; }
+
+/* News-Detailseite: Datum und Kategorien als farbige Pillen, Autor dezent. */
+.haeusel-post-meta {
+	gap: 0.6rem;
+	margin-top: 1rem !important;
+	padding-bottom: var(--wp--preset--spacing--30, 1.25rem);
+	border-bottom: 3px solid var(--wp--preset--color--primary-light);
+}
+.haeusel-pill-date,
+.haeusel-pill-terms a {
+	display: inline-block;
+	padding: 0.25rem 0.9rem;
+	border-radius: 5px;
+	font-family: var(--wp--preset--font-family--playwrite-de-grund);
+	font-size: 0.95rem;
+	line-height: 1.8;
+	color: var(--wp--preset--color--contrast) !important;
+}
+.haeusel-pill-date { background: var(--wp--preset--color--primary-light); }
+.haeusel-pill-terms { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.haeusel-pill-terms a {
+	--haeusel-full: var(--wp--preset--color--highlight);
+	background: var(--wp--preset--color--highlight-light);
+	text-decoration: none !important;
+	transition: rotate 0.3s ease, box-shadow 0.3s ease;
+}
+.haeusel-pill-terms a:nth-of-type(2n) {
+	--haeusel-full: var(--wp--preset--color--orange);
+	background: var(--wp--preset--color--orange-light);
+}
+.haeusel-pill-terms a:is(:hover, :focus-visible) {
+	rotate: -2deg;
+	box-shadow: inset 0 0 0 3px var(--haeusel-full);
+}
+.haeusel-post-author { font-size: 0.9rem; color: var(--wp--preset--color--contrast); }
+.haeusel-post-author::before { content: "von "; }
+@media (prefers-reduced-motion: reduce) { .haeusel-pill-terms a { rotate: none !important; } }
+
+/* News-Detailseite: erster Absatz etwas größer, Galeriebilder mit farbigem Rahmen
+   in den vier Hausfarben (hell, wie die Kacheln). */
+.single-post .wp-block-post-content > p:first-of-type { font-size: 1.15em; }
+.single-post .wp-block-post-content .wp-block-gallery > .wp-block-image {
+	padding: 6px;
+	border-radius: 12px;
+	background: var(--wp--preset--color--primary-light);
+}
+.single-post .wp-block-post-content .wp-block-gallery > .wp-block-image:nth-child(4n+2) { background: var(--wp--preset--color--highlight-light); }
+.single-post .wp-block-post-content .wp-block-gallery > .wp-block-image:nth-child(4n+3) { background: var(--wp--preset--color--orange-light); }
+.single-post .wp-block-post-content .wp-block-gallery > .wp-block-image:nth-child(4n+4) { background: var(--wp--preset--color--light-blue-light); }
+.single-post .wp-block-post-content .wp-block-gallery > .wp-block-image img { border-radius: 7px; }
+body .haeusel-pill-terms a:is(:hover, :focus, :focus-visible, :visited) { color: var(--wp--preset--color--contrast) !important; }
+
+/* Cookie-Hinweis im Hausstil: hellblaue Karte, Überschrift in Playwrite, Text links,
+   OK-Button wie alle Buttons (hell + Rahmen/Drehung beim Hover). Die Inline-Styles
+   des Plugins (Farbe, Breite, Padding) werden hier überschrieben. */
+#cookie-law-info-bar {
+	background-color: var(--wp--preset--color--light-blue-light) !important;
+	color: var(--wp--preset--color--contrast) !important;
+	width: min(340px, calc(100vw - 30px)) !important;
+	padding: 1.4rem 1.5rem !important;
+	border: 3px solid var(--wp--preset--color--light-blue);
+	border-radius: 10px;
+	text-align: left !important;
+	font-size: 0.95rem;
+	line-height: 1.55;
+}
+#cookie-law-info-bar .cli_messagebar_head {
+	margin: 0 0 0.6rem !important;
+	font-family: var(--wp--preset--font-family--playwrite-de-grund);
+	font-size: 1.4rem !important;
+	font-weight: 400;
+	line-height: 1.3;
+	text-align: left !important;
+	color: var(--wp--preset--color--contrast);
+}
+#cookie-law-info-bar > span { display: block; text-align: left; }
+#cookie-law-info-bar .cli-plugin-button {
+	margin: 0.2rem 0 0 !important;
+	padding: 0.35rem 1.6rem !important;
+	border-radius: 5px !important;
+	font-family: var(--wp--preset--font-family--playwrite-de-grund);
+	font-size: 1.05rem !important;
+	line-height: 1.8;
+	transition: rotate 0.3s ease, box-shadow 0.3s ease !important;
+}
+#cookie-law-info-bar .cli-plugin-button:is(:hover, :focus-visible) { rotate: -2deg; }
+#cookie-law-info-bar .cli-plugin-main-link {
+	margin: 0 !important;
+	color: var(--wp--preset--color--contrast) !important;
+	text-decoration: underline !important;
+	text-decoration-color: var(--wp--preset--color--light-blue) !important;
+	text-decoration-thickness: 2px !important;
+	text-underline-offset: 0.2em;
+}
+#cookie-law-info-bar .cli-plugin-main-link:is(:hover, :focus-visible) { text-decoration-thickness: 4px !important; }
+#cookie-law-info-bar :is(a, .cli-plugin-button):focus-visible {
+	outline: 2px solid var(--wp--preset--color--contrast);
+	outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) { #cookie-law-info-bar .cli-plugin-button { rotate: none !important; } }
+#cookie-law-info-bar {
+	border-radius: 14px;
+	box-shadow: 0 10px 30px rgba(64, 64, 64, 0.18), 0 2px 6px rgba(64, 64, 64, 0.08);
+}
+/* Cookie-OK: weiß mit vollem Türkis-Rahmen, damit er sich vom hellblauen Kasten abhebt. */
+body #cookie-law-info-bar .cli-plugin-button {
+	background-color: var(--wp--preset--color--base) !important;
+	box-shadow: inset 0 0 0 3px var(--wp--preset--color--primary) !important;
+}
+body #cookie-law-info-bar .cli-plugin-button:is(:hover, :focus-visible) {
+	background-color: var(--wp--preset--color--primary-light) !important;
+}
+
+/* Mobil: Bilder brauchen Abstand zum folgenden Text (Media-Text gestapelt,
+   ausgerichtete Bilder ohne Float). */
+@media (max-width: 600px) {
+	.wp-block-media-text.is-stacked-on-mobile > .wp-block-media-text__media { margin-bottom: 1.25rem; }
+	.wp-block-media-text.is-stacked-on-mobile > .wp-block-media-text__content { padding-inline: 0; }
+	.wp-block-post-content :is(figure.wp-block-image, .wp-block-image.alignleft, .wp-block-image.alignright, figure.alignleft, figure.alignright) {
+		float: none;
+		margin-inline: 0;
+		margin-bottom: 1.25rem;
+	}
+}
+
+/* News-Liste: Datum über dem Titel, als kleine weiße Pille; Kacheln oben ausgerichtet. */
+.cat-post-widget .category-posts-internal > .cat-post-item { align-items: flex-start; }
+.cat-post-widget .cat-post-item > div { display: flex; flex-direction: column; align-items: flex-start; gap: 0.5rem; }
+.cat-post-widget .cat-post-date {
+	display: inline-block;
+	padding: 0.1rem 0.7rem;
+	border-radius: 5px;
+	background: var(--wp--preset--color--base);
+	font-family: var(--wp--preset--font-family--playwrite-de-grund);
+	font-size: 0.85rem;
+	line-height: 1.8;
+	color: var(--wp--preset--color--contrast);
+}
+/* News-Liste: Titel in Playwrite, Datum in Nunito. */
+.cat-post-widget .cat-post-title {
+	font-family: var(--wp--preset--font-family--playwrite-de-grund);
+	font-weight: 400;
+	font-size: 1.1rem;
+	line-height: 1.6;
+}
+.cat-post-widget .cat-post-date { font-family: var(--wp--preset--font-family--nunito); font-size: 0.8rem; font-weight: 600; }
+
+/* Beitragsarchiv (Jahresarchiv): Kacheln wie die News-Liste auf "Aktuelles". */
+.haeusel-news-archive .wp-block-post-template {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(min(100%, max(14rem, (100% - 2 * var(--wp--preset--spacing--40)) / 3)), 1fr));
+	gap: var(--wp--preset--spacing--40);
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+.haeusel-news-archive .wp-block-post-template > li {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 0.5rem;
+	margin: 0;
+	padding: var(--wp--preset--spacing--40);
+	background: var(--haeusel-tile-light);
+	border: 3px solid var(--haeusel-tile-light);
+	border-radius: 10px;
+	transition: border-color 0.3s ease, rotate 0.3s ease;
+}
+.haeusel-news-archive .wp-block-post-template > li:nth-child(4n+1) { --haeusel-tile: var(--wp--preset--color--primary); --haeusel-tile-light: var(--wp--preset--color--primary-light); }
+.haeusel-news-archive .wp-block-post-template > li:nth-child(4n+2) { --haeusel-tile: var(--wp--preset--color--highlight); --haeusel-tile-light: var(--wp--preset--color--highlight-light); }
+.haeusel-news-archive .wp-block-post-template > li:nth-child(4n+3) { --haeusel-tile: var(--wp--preset--color--orange); --haeusel-tile-light: var(--wp--preset--color--orange-light); }
+.haeusel-news-archive .wp-block-post-template > li:nth-child(4n+4) { --haeusel-tile: var(--wp--preset--color--light-blue); --haeusel-tile-light: var(--wp--preset--color--light-blue-light); }
+.haeusel-news-archive .wp-block-post-template > li:is(:hover, :focus-within) { border-color: var(--haeusel-tile); rotate: -2deg; }
+@media (prefers-reduced-motion: reduce) { .haeusel-news-archive .wp-block-post-template > li { rotate: none !important; } }
+.haeusel-news-archive .haeusel-news-date {
+	margin: 0;
+	padding: 0.1rem 0.7rem;
+	border-radius: 5px;
+	background: var(--wp--preset--color--base);
+	font-family: var(--wp--preset--font-family--nunito);
+	font-size: 0.8rem;
+	font-weight: 600;
+	line-height: 1.8;
+	color: var(--wp--preset--color--contrast);
+}
+.haeusel-news-archive .haeusel-news-title {
+	margin: 0;
+	font-family: var(--wp--preset--font-family--playwrite-de-grund);
+	font-size: 1.1rem;
+	font-weight: 400;
+	line-height: 1.6;
+	text-wrap: balance;
+	overflow-wrap: anywhere;
+	hyphens: auto;
+}
+body .haeusel-news-archive .haeusel-news-title a,
+body .haeusel-news-archive .haeusel-news-title a:is(:hover, :focus-visible, :visited) {
+	color: var(--wp--preset--color--contrast) !important;
+	text-decoration: none !important;
+}
+.haeusel-news-archive .haeusel-news-title a::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+.haeusel-news-archive .wp-block-post-template > li:focus-within { outline: 3px solid var(--wp--preset--color--contrast); outline-offset: 3px; }
+.haeusel-news-archive .wp-block-query-pagination { margin-top: var(--wp--preset--spacing--50); }
+
+/* Jahres-Buttons (unter der News-Liste und im Archiv). */
+.haeusel-news-years { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: var(--wp--preset--spacing--50); }
+.haeusel-news-years .wp-block-button__link { --haeusel-full: var(--wp--preset--color--light-blue); }
+.haeusel-news-years .wp-block-button__link.has-primary-light-background-color { --haeusel-full: var(--wp--preset--color--primary); }
+.haeusel-news-years .wp-block-button__link[aria-current="page"] { box-shadow: inset 0 0 0 3px var(--haeusel-full) !important; }
+.haeusel-news-years-head { margin-top: var(--wp--preset--spacing--60) !important; }
+.haeusel-news-years .wp-block-button__link { font-family: var(--wp--preset--font-family--playwrite-de-grund); font-weight: 400; }
