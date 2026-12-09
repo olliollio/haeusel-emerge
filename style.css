@@ -1565,7 +1565,7 @@ body .haeusel-news-archive .haeusel-news-title a:is(:hover, :focus-visible, :vis
 	grid-template-columns: repeat(auto-fill, minmax(min(100%, max(20rem, (100% - var(--wp--preset--spacing--40)) / 2)), 1fr));
 	gap: var(--wp--preset--spacing--40);
 	margin-block: var(--wp--preset--spacing--40);
-	align-items: start;
+	align-items: stretch;
 }
 .haeusel-termine-month {
 	padding: var(--wp--preset--spacing--40);
