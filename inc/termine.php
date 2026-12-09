@@ -4,7 +4,8 @@
  *
  * Ersetzt die eingebettete TaskCards-Pinnwand. Ausgabe per Shortcode:
  *   [haeusel_termine]           kommende Termine als Monatskacheln (Termine-Seite)
- *   [haeusel_termine limit="3"] die nächsten Termine als kurze Liste (Startseite/Seitenleiste)
+ *   [haeusel_termine limit="3"] die nächsten Termine als kurze Liste (Seitenleiste)
+ *   [haeusel_termine limit="3" style="cards"] die nächsten Termine als Karten (Startseite)
  *
  * Termine bleiben nach ihrem Datum gespeichert, werden aber nicht mehr angezeigt.
  *
@@ -196,16 +197,38 @@ function haeusel_termin_item( $post ) {
 	);
 }
 
+/** Karte für die Startseite: großes Datum (Tag + Monat) links, Text rechts. */
+function haeusel_termin_card( $post ) {
+	$start = strtotime( get_post_meta( $post->ID, 'termin_start', true ) . ' 12:00' );
+	$end   = get_post_meta( $post->ID, 'termin_end', true );
+	$time  = get_post_meta( $post->ID, 'termin_time', true );
+	$sub   = $end ? 'bis ' . wp_date( 'j. F', strtotime( $end . ' 12:00' ) ) : wp_date( 'l', $start );
+	if ( $time ) {
+		$sub .= ', ' . $time;
+	}
+	return sprintf(
+		'<li class="haeusel-termin-card"><time class="haeusel-termin-badge" datetime="%s"><span class="day">%s</span><span class="month">%s</span></time><div class="haeusel-termin-body"><h3>%s</h3><p>%s</p></div></li>',
+		esc_attr( wp_date( 'Y-m-d', $start ) ),
+		esc_html( wp_date( 'j', $start ) ),
+		esc_html( wp_date( 'M', $start ) ),
+		esc_html( get_the_title( $post ) ),
+		esc_html( $sub )
+	);
+}
+
 add_shortcode(
 	'haeusel_termine',
 	function ( $atts ) {
-		$atts  = shortcode_atts( array( 'limit' => '' ), $atts );
+		$atts  = shortcode_atts( array( 'limit' => '', 'style' => '' ), $atts );
 		$limit = (int) $atts['limit'];
 		$posts = haeusel_termine_upcoming( $limit > 0 ? $limit : -1 );
 		if ( ! $posts ) {
 			return '<p class="haeusel-termine-empty">Zurzeit sind keine Termine eingetragen.</p>';
 		}
 
+		if ( $limit > 0 && 'cards' === $atts['style'] ) {
+			return '<ul class="haeusel-termine-cards">' . implode( '', array_map( 'haeusel_termin_card', $posts ) ) . '</ul>';
+		}
 		if ( $limit > 0 ) {
 			return '<ul class="haeusel-termine-short">' . implode( '', array_map( 'haeusel_termin_item', $posts ) ) . '</ul>';
 		}

@@ -1562,7 +1562,7 @@ body .haeusel-news-archive .haeusel-news-title a:is(:hover, :focus-visible, :vis
 /* Termine (inc/termine.php): Monatskacheln in den vier Hausfarben, Datum links, Text rechts. */
 .haeusel-termine {
 	display: grid;
-	grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+	grid-template-columns: repeat(auto-fill, minmax(min(100%, max(20rem, (100% - var(--wp--preset--spacing--40)) / 2)), 1fr));
 	gap: var(--wp--preset--spacing--40);
 	margin-block: var(--wp--preset--spacing--40);
 	align-items: start;
@@ -1588,7 +1588,7 @@ body .haeusel-news-archive .haeusel-news-title a:is(:hover, :focus-visible, :vis
 }
 .haeusel-termin {
 	display: grid;
-	grid-template-columns: 6.2rem 1fr;
+	grid-template-columns: 8.2rem 1fr;
 	gap: 0.75rem;
 	padding: 0.45rem 0;
 	line-height: 1.45;
@@ -1605,6 +1605,56 @@ body .haeusel-news-archive .haeusel-news-title a:is(:hover, :focus-visible, :vis
 	border-radius: 5px;
 	background: var(--wp--preset--color--base);
 }
-.haeusel-termin.is-range .haeusel-termin-date { white-space: normal; }
 /* Kurzliste (z. B. Startseite/Seitenleiste). */
 .haeusel-termine-short .haeusel-termin { grid-template-columns: 5.6rem 1fr; }
+
+/* Startseite: die nächsten 3 Termine als weiße Karten mit farbigem Datumsblock. */
+.haeusel-termine-cards {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(min(100%, max(16rem, (100% - 2 * var(--wp--preset--spacing--50)) / 3)), 1fr));
+	gap: var(--wp--preset--spacing--50);
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+.haeusel-termin-card {
+	display: flex;
+	align-items: center;
+	gap: 1rem;
+	margin: 0;
+	padding: var(--wp--preset--spacing--40);
+	border-radius: 10px;
+	background: var(--wp--preset--color--base);
+}
+.haeusel-termin-card:nth-child(4n+1) { --haeusel-tile-light: var(--wp--preset--color--primary-light); }
+.haeusel-termin-card:nth-child(4n+2) { --haeusel-tile-light: var(--wp--preset--color--highlight-light); }
+.haeusel-termin-card:nth-child(4n+3) { --haeusel-tile-light: var(--wp--preset--color--orange-light); }
+.haeusel-termin-badge {
+	flex: 0 0 4.5rem;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	aspect-ratio: 1;
+	border-radius: 8px;
+	background: var(--haeusel-tile-light);
+	font-family: var(--wp--preset--font-family--playwrite-de-grund);
+	line-height: 1.1;
+	color: var(--wp--preset--color--contrast);
+}
+.haeusel-termin-badge .day { font-size: 1.9rem; }
+.haeusel-termin-badge .month { font-size: 0.95rem; }
+.haeusel-termin-body h3 {
+	margin: 0 !important;
+	font-size: var(--wp--preset--font-size--medium);
+	line-height: 1.3;
+	overflow-wrap: anywhere;
+	hyphens: auto;
+}
+.haeusel-termin-body p { margin: 0.2rem 0 0; font-size: 0.9rem; }
+
+/* Mobil: Datum über dem Text. */
+@media (max-width: 600px) {
+	.haeusel-termin,
+	.haeusel-termine-short .haeusel-termin { grid-template-columns: 1fr; gap: 0.1rem; }
+}
