@@ -126,7 +126,7 @@ License URI: http://www.gnu.org/licenses/gpl-2.0.html
 /* Top-level entries of the menu bar (not the burger overlay): larger, in the school's handwriting font. */
 .site-header .wp-block-navigation__responsive-container:not(.is-menu-open) .wp-block-navigation__container > .wp-block-navigation-item > .wp-block-navigation-item__content {
 	font-family: var(--wp--preset--font-family--playwrite-de-grund);
-	font-size: 1rem;
+	font-size: 1.1rem;
 }
 
 /* "Termine" button: a little apart from the menu; on small phones there is no room for it. */
@@ -1673,6 +1673,3 @@ body .haeusel-news-archive .haeusel-news-title a:is(:hover, :focus-visible, :vis
 @media (min-width: 1681px) {
 	.wp-block-post-content .wp-block-group.alignfull.has-background { border-radius: 10px; }
 }
-
-/* Hauptnavigation im Header: 1.1rem (statt Preset extra-small). */
-body .site-header .wp-block-navigation.has-extra-small-font-size { font-size: 1.1rem !important; }
