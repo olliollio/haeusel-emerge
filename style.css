@@ -2,7 +2,7 @@
 Theme Name: HäuselGrundschule (Emerge)
 Template: emerge-preschool
 Description: Child theme of Emerge Preschool for the HäuselGrundschule Zuzenhausen. Replaces the theme's English demo content with the school's own header, footer, menus and German labels.
-Version: 1.10.3
+Version: 1.10.4
 Requires at least: 6.3
 Requires PHP: 7.4
 Text Domain: haeusel-emerge
@@ -1673,3 +1673,19 @@ body .haeusel-news-archive .haeusel-news-title a:is(:hover, :focus-visible, :vis
 @media (min-width: 1681px) {
 	.wp-block-post-content .wp-block-group.alignfull.has-background { border-radius: 10px; }
 }
+
+/* Startseiten-Kacheln: Pfeil hinter dem Text zeigt, dass es ein Link ist (rein dekorativ). */
+.haeusel-home-tiles > .wp-block-heading::after {
+	content: "";
+	display: inline-block;
+	width: 0.9em;
+	height: 0.9em;
+	margin-left: 0.25em;
+	vertical-align: -0.1em;
+	background-color: currentColor;
+	-webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='9 18 15 12 9 6'/%3E%3C/svg%3E") center / contain no-repeat;
+	mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='9 18 15 12 9 6'/%3E%3C/svg%3E") center / contain no-repeat;
+	transition: translate 0.3s ease;
+}
+.haeusel-home-tiles > .wp-block-heading:is(:hover, :focus-within)::after { translate: 0.2em 0; }
+@media (prefers-reduced-motion: reduce) { .haeusel-home-tiles > .wp-block-heading::after { transition: none; } }
