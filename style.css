@@ -2,7 +2,7 @@
 Theme Name: HäuselGrundschule (Emerge)
 Template: emerge-preschool
 Description: Child theme of Emerge Preschool for the HäuselGrundschule Zuzenhausen. Replaces the theme's English demo content with the school's own header, footer, menus and German labels.
-Version: 1.10.2
+Version: 1.10.3
 Requires at least: 6.3
 Requires PHP: 7.4
 Text Domain: haeusel-emerge
@@ -140,8 +140,8 @@ License URI: http://www.gnu.org/licenses/gpl-2.0.html
 	}
 }
 
-/* Wherever the menu is a burger (core below 600px, ours up to 1199px), it sits at the far right. */
-@media (max-width: 1199px) {
+/* Wherever the menu is a burger (core below 600px, ours up to 1279px), it sits at the far right. */
+@media (max-width: 1279px) {
 	.site-header .wp-block-navigation {
 		order: 3;
 	}
@@ -658,8 +658,8 @@ body .haeusel-tiles .wp-block-post-title a:is(:hover, :focus-visible) {
 	}
 }
 
-/* Burger menu below 1200px (the bar alone would fit from ~1030px, but logo and menu need air). */
-@media (min-width: 600px) and (max-width: 1199px) {
+/* Burger menu below 1280px (the bar alone would fit from ~1030px, but logo and menu need air). */
+@media (min-width: 600px) and (max-width: 1279px) {
 	.site-header .wp-block-navigation__responsive-container-open:not(.always-shown) {
 		display: flex;
 	}
@@ -1108,7 +1108,7 @@ ol.wp-block-list > li::marker,
 
 /* Desktop-Dropdowns links unter ihrem Menüpunkt ausrichten (Core richtet bei
    rechtsbündiger Navigation rechts aus). */
-@media (min-width: 1200px) {
+@media (min-width: 1280px) {
 	.site-header .wp-block-navigation__container > .wp-block-navigation-item > .wp-block-navigation__submenu-container {
 		left: 0 !important;
 		right: auto !important;
