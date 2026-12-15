@@ -46,6 +46,9 @@ require_once get_stylesheet_directory() . '/inc/hero-banner.php';
 // Mobile menu overlay: Termine button + contact below the menu, sub-menus as accordion.
 require_once get_stylesheet_directory() . '/inc/mobile-nav.php';
 
+// Slim navigation bar that follows the page: hidden on scroll down, back on scroll up.
+require_once get_stylesheet_directory() . '/inc/sticky-nav.php';
+
 /*
  * SVG favicon for browsers that support it (sharp, transparent). The PNG site icon
  * (Settings → Site Icon) stays as fallback for Safari and home-screen icons; the SVG

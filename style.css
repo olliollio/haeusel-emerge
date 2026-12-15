@@ -2,7 +2,7 @@
 Theme Name: HäuselGrundschule (Emerge)
 Template: emerge-preschool
 Description: Child theme of Emerge Preschool for the HäuselGrundschule Zuzenhausen. Replaces the theme's English demo content with the school's own header, footer, menus and German labels.
-Version: 1.12.1
+Version: 1.13.0
 Requires at least: 6.3
 Requires PHP: 7.4
 Text Domain: haeusel-emerge
@@ -1862,3 +1862,51 @@ body .haeusel-news-archive .haeusel-news-title a:is(:hover, :focus-visible, :vis
 
 /* Startseite: mehr Luft zwischen Banner und Begrüßung (!important schlägt das Padding am Block). */
 .haeusel-welcome { padding-top: var(--wp--preset--spacing--80, 5rem) !important; }
+
+/*
+ * Mitlaufende Navigation (inc/sticky-nav.php): schmale Leiste am oberen Rand, sobald der
+ * Header aus dem Bild ist. Runterscrollen blendet sie aus, Hochscrollen oder Tastatur-
+ * Fokus ein. Statt Schatten trennt der Farbstreifen des Banners sie vom Inhalt.
+ */
+:root {
+	--haeusel-navbar-height: 4.25rem;
+	--haeusel-navbar-top: var(--wp-admin--admin-bar--height, 0px);
+}
+/* Eingeloggt: bis 600px scrollt die WordPress-Admin-Leiste mit weg, dann kein Platz für sie. */
+@media (max-width: 600px) {
+	:root { --haeusel-navbar-top: 0px; }
+}
+
+/* Sprungziele und fokussierte Elemente landen nicht unter der Leiste. */
+html { scroll-padding-top: calc(var(--haeusel-navbar-height) + var(--haeusel-navbar-top) + 1rem); }
+
+.haeusel-navbar.is-stuck {
+	position: fixed;
+	z-index: 1000;
+	top: calc(-1 * var(--haeusel-navbar-height) - 1rem);
+	left: 0;
+	right: 0;
+	box-sizing: border-box;
+	height: var(--haeusel-navbar-height);
+	margin: 0;
+	padding-inline: max(var(--wp--preset--spacing--50, 1.5rem), (100% - var(--wp--style--global--wide-size, 1400px)) / 2);
+	border-bottom: 4px solid transparent;
+	border-image: linear-gradient(90deg,
+		var(--wp--preset--color--primary) 0 25%,
+		var(--wp--preset--color--light-blue) 25% 50%,
+		var(--wp--preset--color--orange) 50% 75%,
+		var(--wp--preset--color--highlight) 75% 100%) 1;
+	background: var(--wp--preset--color--base);
+	transition: top 0.25s ease;
+}
+.haeusel-navbar.is-stuck.is-visible { top: var(--haeusel-navbar-top); }
+
+/* Ohne Logo daneben ist auch auf kleinen Handys Platz für "Termine". */
+.site-header .haeusel-navbar.is-stuck .wp-block-buttons { display: flex; }
+
+@media (prefers-reduced-motion: reduce) {
+	.haeusel-navbar.is-stuck { transition: none; }
+}
+@media print {
+	.haeusel-navbar.is-stuck { display: none; }
+}
