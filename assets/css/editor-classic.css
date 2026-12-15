@@ -1,0 +1,9 @@
+/* Classic editor (TinyMCE): the school's fonts, so the text looks like on the page. */
+@font-face { font-family: "Nunito"; font-weight: 400; font-display: swap; src: url("../fonts/nunito/nunito-v32-latin-regular.woff2") format("woff2"); }
+@font-face { font-family: "Nunito"; font-weight: 400; font-style: italic; font-display: swap; src: url("../fonts/nunito/nunito-v32-latin-italic.woff2") format("woff2"); }
+@font-face { font-family: "Nunito"; font-weight: 700; font-display: swap; src: url("../fonts/nunito/nunito-v32-latin-700.woff2") format("woff2"); }
+@font-face { font-family: "Nunito"; font-weight: 700; font-style: italic; font-display: swap; src: url("../fonts/nunito/nunito-v32-latin-700italic.woff2") format("woff2"); }
+@font-face { font-family: "Playwrite DE Grund"; font-weight: 400; font-display: swap; src: url("../fonts/playwrite-de-grund/playwrite-de-grund-v11-latin-regular.woff2") format("woff2"); }
+
+body.mce-content-body { color: #404040; font-family: Nunito, sans-serif; }
+body.mce-content-body :is(h1, h2, h3, h4, h5, h6) { font-family: "Playwrite DE Grund", cursive; font-weight: 400; line-height: 1.5; }

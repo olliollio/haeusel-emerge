@@ -49,6 +49,9 @@ require_once get_stylesheet_directory() . '/inc/mobile-nav.php';
 // Slim navigation bar that follows the page: hidden on scroll down, back on scroll up.
 require_once get_stylesheet_directory() . '/inc/sticky-nav.php';
 
+// Editors can only pick the school's colours (plus light variants and text grey) and fonts.
+require_once get_stylesheet_directory() . '/inc/editor-choices.php';
+
 /*
  * SVG favicon for browsers that support it (sharp, transparent). The PNG site icon
  * (Settings → Site Icon) stays as fallback for Safari and home-screen icons; the SVG
