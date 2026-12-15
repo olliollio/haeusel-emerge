@@ -334,3 +334,53 @@ add_filter( 'render_block_core/shortcode', 'do_shortcode' );
 
 /* Termine (eigener Inhaltstyp statt TaskCards-Pinnwand). */
 require_once get_stylesheet_directory() . '/inc/termine.php';
+
+/**
+ * Link tiles (group with class haeusel-link-tiles): say in words what a tile opens,
+ * "PDF, 240 KB" or "Externe Website", so the icon is not the only cue. The text is
+ * part of the link and is therefore also read out, including "öffnet in neuem Tab".
+ */
+function haeusel_link_tile_hints( $html, $block ) {
+	if ( ! in_array( 'haeusel-link-tiles', explode( ' ', $block['attrs']['className'] ?? '' ), true ) ) {
+		return $html;
+	}
+
+	$result = preg_replace_callback(
+		'#(<a\s[^>]*?href="([^"]*)"[^>]*>)(.*?)</a>#is',
+		static function ( $m ) {
+			$url      = html_entity_decode( $m[2] );
+			$host     = wp_parse_url( $url, PHP_URL_HOST );
+			$external = $host && wp_parse_url( home_url(), PHP_URL_HOST ) !== $host;
+			$label    = $m[3];
+			$hints    = array();
+
+			if ( preg_match( '/\.pdf$/i', (string) wp_parse_url( $url, PHP_URL_PATH ) ) ) {
+				// The hint names the format, so drop a trailing "(PDF)" or ", PDF)" from the label.
+				$label   = preg_replace( array( '/\s*\(PDF\)\s*$/i', '/,\s*PDF\)\s*$/i' ), array( '', ')' ), $label );
+				$hints[] = 'PDF';
+				$uploads = wp_get_upload_dir();
+				$path    = rawurldecode( (string) wp_parse_url( $url, PHP_URL_PATH ) );
+				$base    = (string) wp_parse_url( $uploads['baseurl'], PHP_URL_PATH );
+				if ( ! $external && 0 === strpos( $path, $base . '/' ) && false === strpos( $path, '..' ) ) {
+					$file = $uploads['basedir'] . substr( $path, strlen( $base ) );
+					if ( is_file( $file ) ) {
+						$hints[] = size_format( filesize( $file ) );
+					}
+				}
+			}
+			if ( $external ) {
+				$hints[] = $hints ? 'externe Website' : 'Externe Website';
+			}
+
+			$hint = esc_html( implode( ', ', $hints ) );
+			if ( preg_match( '/target="_blank"/i', $m[1] ) ) {
+				$hint .= '<span class="screen-reader-text"> (öffnet in neuem Tab)</span>';
+			}
+			return $m[1] . $label . ( $hint ? ' <span class="haeusel-tile-hint">' . $hint . '</span>' : '' ) . '</a>';
+		},
+		$html
+	);
+
+	return null === $result ? $html : $result;
+}
+add_filter( 'render_block_core/group', 'haeusel_link_tile_hints', 10, 2 );

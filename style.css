@@ -2,7 +2,7 @@
 Theme Name: HäuselGrundschule (Emerge)
 Template: emerge-preschool
 Description: Child theme of Emerge Preschool for the HäuselGrundschule Zuzenhausen. Replaces the theme's English demo content with the school's own header, footer, menus and German labels.
-Version: 1.10.5
+Version: 1.11.0
 Requires at least: 6.3
 Requires PHP: 7.4
 Text Domain: haeusel-emerge
@@ -67,7 +67,7 @@ License URI: http://www.gnu.org/licenses/gpl-2.0.html
 .haeusel-hero-banner::after {
 	content: "";
 	display: block;
-	height: 12px;
+	height: 10px;
 	background: linear-gradient(90deg,
 		var(--wp--preset--color--primary) 0 25%,
 		var(--wp--preset--color--light-blue) 25% 50%,
@@ -1081,7 +1081,7 @@ ol.wp-block-list > li::marker,
  */
 .haeusel-text-tiles {
 	gap: var(--wp--preset--spacing--30, 1.25rem);
-	margin-block: var(--wp--preset--spacing--40, 2rem);
+
 }
 
 .haeusel-text-tiles > * {
@@ -1320,7 +1320,7 @@ body .haeusel-value-tiles h3 a:is(:hover, :focus-visible) {
 /* Hinweis-Kasten: ein hervorgehobener Satz in Gelb, für Kernaussagen im Fließtext.
    Im Editor: Gruppe, zusätzliche CSS-Klasse "haeusel-callout". */
 .haeusel-callout {
-	margin-block: var(--wp--preset--spacing--40, 2rem) !important;
+	margin-block: var(--wp--preset--spacing--60, 2rem) !important;
 	padding: 1.25rem 1.6rem;
 	border-radius: 10px;
 	background: var(--wp--preset--color--highlight-light);
@@ -1706,3 +1706,82 @@ body .haeusel-news-archive .haeusel-news-title a:is(:hover, :focus-visible, :vis
 }
 .wp-block-post-content .wp-block-button__link:is(:hover, :focus-visible)::after { translate: 0.2em 0; }
 @media (prefers-reduced-motion: reduce) { .wp-block-post-content .wp-block-button__link::after { transition: none; } }
+
+/*
+ * Kacheln als Links erkennbar: runde Marke mit Symbol in jeder klickbaren Kachel.
+ * Pfeil = Seite dieser Website, Pfeil nach außen = externe Website, Pfeil nach unten = PDF.
+ * Kacheln ohne Marke sind reine Textkacheln. Was sich hinter einem externen Link oder
+ * PDF verbirgt, steht zusätzlich als Text in der Kachel (haeusel_link_tile_hints()).
+ */
+:root {
+	--haeusel-icon-page: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23404040' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E");
+	--haeusel-icon-external: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23404040' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 17L17 7M8 7h9v9'/%3E%3C/svg%3E");
+	--haeusel-icon-pdf: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23404040' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 4v11M7 10.5l5 5 5-5M5 20h14'/%3E%3C/svg%3E");
+}
+
+.haeusel-tiles .wp-block-post-template > li {
+	display: flex;
+	flex-direction: column;
+}
+
+.haeusel-tiles .wp-block-post-template > li::after,
+.haeusel-link-tiles > :has(a)::after {
+	content: "";
+	flex: none;
+	box-sizing: border-box;
+	width: 2.5rem;
+	height: 2.5rem;
+	border: 3px solid var(--haeusel-tile);
+	border-radius: 50%;
+	background: var(--wp--preset--color--base) var(--haeusel-icon-page) center / 1.25rem no-repeat;
+	transition: translate 0.3s ease;
+	forced-color-adjust: none;
+}
+
+.haeusel-tiles .wp-block-post-template > li::after {
+	align-self: flex-end;
+	margin-top: auto;
+}
+
+.haeusel-tiles .wp-block-post-excerpt { margin-bottom: 1rem; }
+
+.haeusel-link-tiles > * {
+	justify-content: space-between;
+	gap: 1rem;
+}
+
+.haeusel-link-tiles > :has(a[target="_blank"])::after { background-image: var(--haeusel-icon-external); }
+.haeusel-link-tiles > :has(a[href*=".pdf" i])::after { background-image: var(--haeusel-icon-pdf); }
+
+.haeusel-link-tiles > * a {
+	min-width: 0;
+	overflow-wrap: break-word;
+	hyphens: auto;
+}
+
+.haeusel-tile-hint {
+	display: block;
+	margin-top: 0.15rem;
+	font-size: 1rem;
+	font-weight: 400;
+	line-height: 1.5;
+}
+
+.haeusel-tiles .wp-block-post-template > li:is(:hover, :focus-within)::after,
+.haeusel-link-tiles > :is(:hover, :focus-within)::after { translate: 0.25rem 0; }
+.haeusel-link-tiles > :has(a[href*=".pdf" i]):is(:hover, :focus-within)::after { translate: 0 0.2rem; }
+
+/* Tastatur-Fokus: dieselbe dunkle Kontur wie bei den Übersichtskacheln. */
+.haeusel-link-tiles > * a:is(:focus, :focus-visible) { outline: none; }
+.haeusel-link-tiles > :focus-within {
+	outline: 3px solid var(--wp--preset--color--contrast);
+	outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.haeusel-tiles .wp-block-post-template > li::after,
+	.haeusel-link-tiles > *::after {
+		transition: none;
+		translate: none !important;
+	}
+}
