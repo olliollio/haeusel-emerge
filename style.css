@@ -2,7 +2,7 @@
 Theme Name: HäuselGrundschule (Emerge)
 Template: emerge-preschool
 Description: Child theme of Emerge Preschool for the HäuselGrundschule Zuzenhausen. Replaces the theme's English demo content with the school's own header, footer, menus and German labels.
-Version: 1.12.0
+Version: 1.12.1
 Requires at least: 6.3
 Requires PHP: 7.4
 Text Domain: haeusel-emerge
@@ -1325,6 +1325,7 @@ body .haeusel-value-tiles h3 a:is(:hover, :focus-visible) {
 	border-radius: 10px;
 	background: var(--wp--preset--color--highlight-light);
 	font-size: 1.1em;
+	max-width: 775px !important;
 }
 .haeusel-callout > * { margin-block: 0 !important; }
 .haeusel-callout > * + * { margin-top: 0.6rem !important; }
@@ -1359,7 +1360,6 @@ body .haeusel-value-tiles h3 a:is(:hover, :focus-visible) {
 	display: inline-block;
 	padding: 0.25rem 0.9rem;
 	border-radius: 5px;
-	font-family: var(--wp--preset--font-family--playwrite-de-grund);
 	font-size: 0.95rem;
 	line-height: 1.8;
 	color: var(--wp--preset--color--contrast) !important;
@@ -1473,7 +1473,7 @@ body #cookie-law-info-bar .cli-plugin-button:is(:hover, :focus-visible) {
 
 /* News-Liste: Datum über dem Titel, als kleine weiße Pille; Kacheln oben ausgerichtet. */
 .cat-post-widget .category-posts-internal > .cat-post-item { align-items: flex-start; }
-.cat-post-widget .cat-post-item > div { display: flex; flex-direction: column; align-items: flex-start; gap: 0.5rem; }
+.cat-post-widget .cat-post-item > div { display: flex; flex-direction: column; align-items: flex-start; gap: 1rem; }
 .cat-post-widget .cat-post-date {
 	display: inline-block;
 	padding: 0.1rem 0.7rem;
@@ -1807,3 +1807,58 @@ body .haeusel-news-archive .haeusel-news-title a:is(:hover, :focus-visible, :vis
 
 /* Hinweis-Kasten mit nur einem Satz: zentriert. */
 .haeusel-callout:has(> p:only-child) { text-align: center; text-wrap: balance; }
+
+/*
+ * Abstände im Inhalt: Überschriften rücken vom vorigen Abschnitt ab und bleiben nah an
+ * ihrem eigenen Text. Kacheln, Bilder und Bild-Text-Blöcke bekommen denselben Abstand
+ * wie der Hinweis-Kasten, direkt nach einer Überschrift bleibt der normale Abstand.
+ */
+.wp-block-post-content > :is(h2, h3).wp-block-heading:not(:first-child) { margin-top: 2em; }
+
+.wp-block-post-content > :is(.haeusel-text-tiles, .haeusel-tiles, .wp-block-media-text, .wp-block-gallery, .wp-block-image:not(.alignleft, .alignright, :has(> :is(.alignleft, .alignright)))) {
+	margin-bottom: var(--wp--preset--spacing--60, 2rem);
+}
+.wp-block-post-content > :is(.haeusel-text-tiles, .haeusel-tiles, .wp-block-media-text, .wp-block-gallery, .wp-block-image:not(.alignleft, .alignright, :has(> :is(.alignleft, .alignright)))):not(:first-child, :is(h2, h3) + *) {
+	margin-top: var(--wp--preset--spacing--60, 2rem);
+}
+
+/*
+ * Zitate: groß und kursiv, mit kräftigem Anführungszeichen in Türkis. Die Quellenangabe
+ * bleibt klein und gerade. Abstand wie beim Hinweis-Kasten.
+ */
+.wp-block-post-content .wp-block-quote {
+	position: relative;
+	margin: var(--wp--preset--spacing--60, 2rem) 0;
+	padding: 0.25rem 0 0.25rem 5rem;
+}
+.wp-block-post-content .wp-block-quote:first-child { margin-top: 0; }
+.wp-block-post-content .wp-block-quote::before {
+	position: absolute;
+	top: 0;
+	left: 0;
+	margin: 0;
+	font-size: 7rem;
+	line-height: 0.9;
+}
+.wp-block-post-content .wp-block-quote :is(p, cite) { margin-left: 0; }
+.wp-block-post-content .wp-block-quote p {
+	font-size: 1.5em;
+	font-style: italic;
+	font-weight: 500;
+	line-height: 1.5;
+	text-wrap: balance;
+}
+.wp-block-post-content .wp-block-quote cite {
+	display: block;
+	margin-top: 0.75rem;
+	font-size: 1rem;
+	font-style: normal;
+}
+@media (max-width: 600px) {
+	.wp-block-post-content .wp-block-quote { padding-left: 3rem; }
+	.wp-block-post-content .wp-block-quote::before { font-size: 4.5rem; }
+	.wp-block-post-content .wp-block-quote p { font-size: 1.3em; }
+}
+
+/* Startseite: mehr Luft zwischen Banner und Begrüßung (!important schlägt das Padding am Block). */
+.haeusel-welcome { padding-top: var(--wp--preset--spacing--80, 5rem) !important; }
