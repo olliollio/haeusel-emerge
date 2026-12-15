@@ -2,7 +2,7 @@
 Theme Name: HäuselGrundschule (Emerge)
 Template: emerge-preschool
 Description: Child theme of Emerge Preschool for the HäuselGrundschule Zuzenhausen. Replaces the theme's English demo content with the school's own header, footer, menus and German labels.
-Version: 1.11.0
+Version: 1.12.0
 Requires at least: 6.3
 Requires PHP: 7.4
 Text Domain: haeusel-emerge
@@ -1785,3 +1785,25 @@ body .haeusel-news-archive .haeusel-news-title a:is(:hover, :focus-visible, :vis
 		translate: none !important;
 	}
 }
+
+/*
+ * Lesbare Zeilenlänge: Fließtext, Listen, Zitate und Hinweis-Kästen laufen höchstens
+ * --haeusel-text-width breit und beginnen links auf derselben Kante wie Überschriften
+ * und Kacheln. Core zentriert jedes Element einzeln (margin auto, !important); der
+ * linke Abstand rechnet deshalb die Kante der Inhaltsbreite aus. Zentrierte Texte
+ * (Startseite), Kacheln, Bilder und Überschriften bleiben unverändert.
+ */
+:root { --haeusel-text-width: 720px; }
+
+.wp-block-post-content.is-layout-constrained > :is(p, ul, ol, blockquote, .haeusel-callout):not(.has-text-align-center, .alignwide, .alignfull) {
+	box-sizing: border-box;
+	max-width: var(--haeusel-text-width);
+	margin-left: max(0px, (100% - var(--wp--style--global--content-size)) / 2) !important;
+}
+
+.wp-block-post-content :is(.wp-block-media-text__content, .wp-block-column) > :is(p, ul, ol):not(.has-text-align-center) {
+	max-width: var(--haeusel-text-width);
+}
+
+/* Hinweis-Kasten mit nur einem Satz: zentriert. */
+.haeusel-callout:has(> p:only-child) { text-align: center; text-wrap: balance; }
