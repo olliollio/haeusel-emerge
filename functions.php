@@ -72,16 +72,20 @@ add_action(
 add_action( 'init', fn() => add_post_type_support( 'page', 'excerpt' ) );
 
 /**
- * Burger icon: round-capped lines (Feather "menu") instead of core's thin bars.
- * Only the open button is touched; the close button keeps its "×".
+ * Menu icons with round-capped lines: burger (Feather "menu") and close (Feather "x")
+ * instead of core's thin bars and angular "×".
  */
 add_filter(
 	'render_block_core/navigation',
 	function ( $html ) {
 		$icon = '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>';
+		$close = '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>';
 		return preg_replace(
-			'#(<button\b[^>]*\bwp-block-navigation__responsive-container-open\b[^>]*>)\s*<svg\b.*?</svg>#s',
-			'$1' . $icon,
+			array(
+				'#(<button\b[^>]*\bwp-block-navigation__responsive-container-open\b[^>]*>)\s*<svg\b.*?</svg>#s',
+				'#(<button\b[^>]*\bwp-block-navigation__responsive-container-close\b[^>]*>)\s*<svg\b.*?</svg>#s',
+			),
+			array( '$1' . $icon, '$1' . $close ),
 			$html,
 			1
 		);

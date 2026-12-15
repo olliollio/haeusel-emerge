@@ -2,7 +2,7 @@
 Theme Name: HäuselGrundschule (Emerge)
 Template: emerge-preschool
 Description: Child theme of Emerge Preschool for the HäuselGrundschule Zuzenhausen. Replaces the theme's English demo content with the school's own header, footer, menus and German labels.
-Version: 1.13.0
+Version: 1.13.2
 Requires at least: 6.3
 Requires PHP: 7.4
 Text Domain: haeusel-emerge
@@ -111,9 +111,11 @@ License URI: http://www.gnu.org/licenses/gpl-2.0.html
 	width: clamp(250px, 27.5vw, 350px);
 	height: auto;
 }
-
+.site-footer{
+	margin-top: 3rem;
+}
 .site-footer .haeusel-logo :is(img, svg) {
-	width: 260px;
+	width: 300px;
 	max-width: 100%;
 }
 
@@ -304,9 +306,9 @@ License URI: http://www.gnu.org/licenses/gpl-2.0.html
 .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__submenu-container .wp-block-navigation-item__content:is([aria-current="page"], .current-menu-item > *) {
 	color: var(--wp--preset--color--contrast) !important;
 	text-decoration: underline !important;
-	text-decoration-thickness: 3px !important;
+	text-decoration-thickness: 2px !important;
 	text-decoration-color: var(--haeusel-nav-color) !important;
-	text-underline-offset: 0.2em;
+	text-underline-offset: 0.5em;
 }
 
 /* Overlay extras (inc/mobile-nav.php): Termine button and contact, only in the open overlay. */
@@ -674,6 +676,9 @@ body .haeusel-tiles .wp-block-post-title a:is(:hover, :focus-visible) {
  * clickable via the heading link, a slight tilt on hover/focus (the !important
  * beats the global orange link hover).
  */
+ .haeusel-home-termine {
+	margin-top: var(--wp--preset--spacing--80);
+}
 .haeusel-home-tiles {
 	margin-top: var(--wp--preset--spacing--70);
 	gap: var(--wp--preset--spacing--50);
@@ -873,19 +878,17 @@ body .haeusel-home-tiles > .wp-block-heading a:is(:hover, :focus-visible) {
 /*
  * Desktop menu bar: same colour system as the burger overlay. Each top-level entry
  * has its group colour (order of the banner stripe): active entry in that colour,
- * hover = underline in that colour. Dropdowns: white card with a colour edge on the left,
+ * hover = text in that colour. Dropdowns: white card with a colour edge on the left,
  * compact entries, active sub-page grey with a colour underline.
  */
 .site-header .wp-block-navigation__responsive-container:not(.is-menu-open) .wp-block-navigation__container > .wp-block-navigation-item > .wp-block-navigation-item__content {
-	text-decoration: underline transparent;
-	text-decoration-thickness: 3px;
-	text-underline-offset: 0.35em;
-	transition: color 0.3s ease, text-decoration-color 0.3s ease;
+	text-decoration: none;
+	transition: color 0.3s ease;
 }
 
 body .site-header .wp-block-navigation__responsive-container:not(.is-menu-open) .wp-block-navigation__container > .wp-block-navigation-item > .wp-block-navigation-item__content:is(:hover, :focus-visible) {
-	color: var(--wp--preset--color--contrast) !important;
-	text-decoration-color: var(--haeusel-nav-color) !important;
+	color: var(--haeusel-nav-color) !important; /* contrast pending, see bitv.md N3 */
+	text-decoration: none !important;
 }
 
 body .site-header .wp-block-navigation__responsive-container:not(.is-menu-open) .wp-block-navigation__container > :is(.current-menu-item, .current-menu-ancestor) > .wp-block-navigation-item__content,
@@ -930,9 +933,9 @@ body .site-header .wp-block-navigation__responsive-container:not(.is-menu-open) 
 body .site-header .wp-block-navigation__responsive-container:not(.is-menu-open) .wp-block-navigation__submenu-container .wp-block-navigation-item__content[aria-current="page"] {
 	color: var(--wp--preset--color--contrast) !important;
 	text-decoration: underline !important;
-	text-decoration-thickness: 3px !important;
+	text-decoration-thickness: 2px !important;
 	text-decoration-color: var(--haeusel-nav-color) !important;
-	text-underline-offset: 0.2em;
+	text-underline-offset: 0.5em;
 }
 
 /* Cookie bar "OK" button (colour comes from the plugin settings): light türkis like all buttons. */
@@ -1594,7 +1597,7 @@ body .haeusel-news-archive .haeusel-news-title a:is(:hover, :focus-visible, :vis
 	line-height: 1.45;
 }
 .haeusel-termin::marker { content: none; }
-.haeusel-termin + .haeusel-termin { border-top: 1px solid rgba(64, 64, 64, 0.12); }
+.haeusel-termin + .haeusel-termin { border-top: 2px solid rgba(64, 64, 64, 0.12); }
 .haeusel-termin-date { font-weight: 700; white-space: nowrap; font-size: 0.95em; }
 .haeusel-termin-time { display: block; font-size: 0.85em; opacity: 0.85; }
 /* Ferien: Text als weiße Pille. */
@@ -1909,4 +1912,43 @@ html { scroll-padding-top: calc(var(--haeusel-navbar-height) + var(--haeusel-nav
 }
 @media print {
 	.haeusel-navbar.is-stuck { display: none; }
+}
+
+/*
+ * Mobiles Menü: beginnt direkt oben, der Schließen-Button steht als runde Marke (wie auf
+ * den Link-Kacheln) auf Höhe des ersten Eintrags.
+ */
+.wp-block-navigation__responsive-container.is-menu-open {
+	padding-top: 1rem !important;
+}
+.wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__responsive-container-content {
+	padding-top: 0.5rem !important;
+}
+.wp-block-navigation__responsive-container-close {
+	box-sizing: border-box;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 3rem;
+	height: 3rem;
+	padding: 0;
+	border: 3px solid var(--wp--preset--color--primary);
+	border-radius: 50%;
+	background: var(--wp--preset--color--base);
+	color: var(--wp--preset--color--contrast);
+	transition: background-color 0.3s ease;
+}
+.wp-block-navigation__responsive-container-close:is(:hover, :focus-visible) { background: var(--wp--preset--color--primary-light); }
+.wp-block-navigation__responsive-container-close:focus-visible {
+	outline: 3px solid var(--wp--preset--color--contrast);
+	outline-offset: 3px;
+}
+.wp-block-navigation__responsive-container-close svg {
+	width: 1.75rem;
+	height: 1.75rem;
+	fill: none;
+}
+/* Eingeloggt: bis 600px liegt das Menü über der Admin-Leiste, der Platz für sie entfällt. */
+@media (max-width: 600px) {
+	.has-modal-open .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__responsive-dialog { margin-top: 0 !important; }
 }
