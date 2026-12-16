@@ -278,6 +278,19 @@ add_filter(
 );
 
 /*
+ * The plugin's own CSS for that list (selected by id, so stronger than the theme)
+ * would remove the padding of the tiles. With readable addresses SiteOrigin announces
+ * the widget early enough for the plugin to print it; the tiles are styled in style.css.
+ */
+add_action(
+	'wp_head',
+	function () {
+		remove_action( 'wp_head', 'categoryPosts\\wp_head' );
+	},
+	1
+);
+
+/*
  * News archive links: one button per year that has posts ("Beiträge aus 2025"),
  * optionally plus "Zurück zu Aktuelles". Used below the news list on "Aktuelles"
  * (only years before the list's start date) and on the year archive pages.
