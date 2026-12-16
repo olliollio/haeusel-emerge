@@ -52,6 +52,9 @@ require_once get_stylesheet_directory() . '/inc/sticky-nav.php';
 // Editors can only pick the school's colours (plus light variants and text grey) and fonts.
 require_once get_stylesheet_directory() . '/inc/editor-choices.php';
 
+// Page links (?page_id=…) as readable addresses.
+require_once get_stylesheet_directory() . '/inc/permalinks.php';
+
 /*
  * SVG favicon for browsers that support it (sharp, transparent). The PNG site icon
  * (Settings → Site Icon) stays as fallback for Safari and home-screen icons; the SVG
@@ -293,7 +296,7 @@ function haeusel_news_year_buttons( $years, $back = false ) {
 	if ( $back ) {
 		$out .= sprintf(
 			'<div class="wp-block-button"><a class="wp-block-button__link has-primary-light-background-color has-background wp-element-button" href="%s">Zurück zu Aktuelles</a></div>',
-			esc_url( home_url( '/?page_id=149' ) )
+			esc_url( get_permalink( 149 ) )
 		);
 	}
 	return $out ? '<nav class="wp-block-buttons haeusel-news-years is-layout-flex" aria-label="Beitragsarchiv">' . $out . '</nav>' : '';

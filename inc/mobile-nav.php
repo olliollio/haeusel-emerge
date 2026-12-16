@@ -23,7 +23,7 @@ add_filter(
 			. '<a class="wp-block-button__link wp-element-button has-highlight-light-background-color has-accent-color has-background has-text-color has-playwrite-de-grund-font-family" href="%1$s">Termine</a>'
 			. '<p>Häuselgrundweg 17<br>74939 Zuzenhausen<br>Telefon: <a href="tel:+4962267344">06226 / 7344</a><br>E-Mail: <a href="mailto:info@hgsz.de">info@hgsz.de</a></p>'
 			. '</div>',
-			esc_url( home_url( '/?page_id=2960' ) )
+			esc_url( get_permalink( 2960 ) )
 		);
 		// After the menu list, inside the overlay's content container.
 		return preg_replace(
