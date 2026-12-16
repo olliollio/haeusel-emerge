@@ -46,6 +46,9 @@ require_once get_stylesheet_directory() . '/inc/hero-banner.php';
 // Mobile menu overlay: Termine button + contact below the menu, sub-menus as accordion.
 require_once get_stylesheet_directory() . '/inc/mobile-nav.php';
 
+// Search: magnifier in the header, form in the mobile menu.
+require_once get_stylesheet_directory() . '/inc/search.php';
+
 // Slim navigation bar that follows the page: hidden on scroll down, back on scroll up.
 require_once get_stylesheet_directory() . '/inc/sticky-nav.php';
 

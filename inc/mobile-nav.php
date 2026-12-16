@@ -1,7 +1,7 @@
 <?php
 /**
  * Mobile menu overlay extras (header navigation only):
- * - "Termine" button and contact details below the menu (on phones the header
+ * - Search, "Termine" button and contact details below the menu (on phones the header
  *   button is hidden). Rendered into the overlay, shown only while it is open.
  * - Accordion: sub-menus collapsed, a chevron button per group opens them. The
  *   group of the current page starts open. Without JS everything stays expanded.
@@ -19,11 +19,12 @@ add_filter(
 			return $html;
 		}
 		$extras = sprintf(
-			'<div class="haeusel-nav-extras">'
+			'<div class="haeusel-nav-extras">%2$s'
 			. '<a class="wp-block-button__link wp-element-button has-highlight-light-background-color has-accent-color has-background has-text-color has-playwrite-de-grund-font-family" href="%1$s">Termine</a>'
 			. '<p>Häuselgrundweg 17<br>74939 Zuzenhausen<br>Telefon: <a href="tel:+4962267344">06226 / 7344</a><br>E-Mail: <a href="mailto:info@hgsz.de">info@hgsz.de</a></p>'
 			. '</div>',
-			esc_url( get_permalink( 2960 ) )
+			esc_url( get_permalink( 2960 ) ),
+			haeusel_search_form( 'haeusel-search-menu' )
 		);
 		// After the menu list, inside the overlay's content container.
 		return preg_replace(

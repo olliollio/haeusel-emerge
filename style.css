@@ -3,7 +3,7 @@ Theme Name: HäuselGrundschule (Emerge)
 Template: emerge-preschool
 Description: Eigenes Theme der HäuselGrundschule Zuzenhausen, aufgebaut auf „Emerge Preschool“. Enthält Kopf- und Fußbereich, Menüs, Farben, Schriften und Seitenvorlagen der Schule sowie alle deutschen Beschriftungen.
 Author: ollio
-Version: 1.15.2
+Version: 1.16.0
 Requires at least: 6.3
 Requires PHP: 7.4
 Text Domain: haeusel-emerge
@@ -1953,3 +1953,115 @@ html { scroll-padding-top: calc(var(--haeusel-navbar-height) + var(--haeusel-nav
 @media (max-width: 600px) {
 	.has-modal-open .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__responsive-dialog { margin-top: 0 !important; }
 }
+
+/*
+ * Suche (inc/search.php): Lupe neben "Termine", klappt ein kleines Suchfeld auf. Auf
+ * Handys steht das Suchfeld stattdessen im Menü. Dunkle Lupe wegen des Kontrasts.
+ */
+.haeusel-search {
+	position: relative;
+	flex-shrink: 0;
+	margin-left: -0.4rem;
+}
+.haeusel-search > summary {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	box-sizing: border-box;
+	width: 3.05rem;
+	height: 3.05rem;
+	border: 3px solid var(--wp--preset--color--primary);
+	border-radius: 5px;
+	background: var(--wp--preset--color--primary);
+	color: var(--wp--preset--color--contrast);
+	list-style: none;
+	cursor: pointer;
+	transition: rotate 0.3s ease, background-color 0.3s ease;
+}
+.haeusel-search > summary::-webkit-details-marker { display: none; }
+.haeusel-search > summary:is(:hover, :focus-visible) { rotate: -2deg; }
+.haeusel-search[open] > summary { background: var(--wp--preset--color--primary-light); }
+.haeusel-search > summary:focus-visible {
+	outline: 3px solid var(--wp--preset--color--contrast);
+	outline-offset: 3px;
+}
+.haeusel-search-panel {
+	position: absolute;
+	z-index: 1001;
+	top: calc(100% + 0.75rem);
+	right: 0;
+	box-sizing: border-box;
+	width: min(26rem, 100vw - 3rem);
+	padding: 1rem;
+	border: 3px solid var(--wp--preset--color--primary);
+	border-radius: 10px;
+	background: var(--wp--preset--color--base);
+}
+.haeusel-search-form { display: flex; gap: 0.6rem; margin: 0; }
+
+/* Suchfelder: in Kopfzeile, Menü und auf der Ergebnisseite gleich. */
+.haeusel-search-form input[type="search"],
+.haeusel-page-head .wp-block-search__input {
+	box-sizing: border-box;
+	flex: 1 1 auto;
+	min-width: 0;
+	width: 100%;
+	min-height: 3rem;
+	padding: 0.4rem 0.9rem;
+	border: 2px solid var(--wp--preset--color--contrast);
+	border-radius: 5px;
+	background: var(--wp--preset--color--base);
+	color: var(--wp--preset--color--contrast);
+	font-family: var(--wp--preset--font-family--nunito);
+	font-size: 1rem;
+}
+.haeusel-search-form input[type="search"]::placeholder,
+.haeusel-page-head .wp-block-search__input::placeholder { color: #6b6b6b; opacity: 1; }
+.haeusel-search-form input[type="search"]:focus-visible,
+.haeusel-page-head .wp-block-search__input:focus-visible {
+	outline: 3px solid var(--wp--preset--color--primary);
+	outline-offset: 0;
+}
+.haeusel-search-form button,
+.haeusel-page-head .wp-block-search__button {
+	flex: none;
+	margin: 0;
+	min-height: 3rem;
+	padding: 0.4rem 1.2rem;
+	border: 0;
+	border-radius: 5px;
+	background: var(--wp--preset--color--primary-light);
+	color: var(--wp--preset--color--contrast);
+	font-family: var(--wp--preset--font-family--playwrite-de-grund);
+	font-size: 1rem;
+	font-weight: 400;
+	cursor: pointer;
+}
+.haeusel-page-head .wp-block-search__inside-wrapper { gap: 0.6rem; max-width: 36rem; }
+
+.haeusel-navbar.is-stuck .haeusel-search-panel { top: calc(100% + 1.25rem); }
+
+@media (max-width: 600px) {
+	.site-header .haeusel-search { display: none; }
+	.site-header .haeusel-navbar.is-stuck .haeusel-search { display: block; }
+	/* In der Leiste über die ganze Breite, sonst ragt das Feld links aus dem Bild. */
+	.haeusel-navbar.is-stuck .haeusel-search-panel {
+		position: fixed;
+		top: calc(var(--haeusel-navbar-top) + var(--haeusel-navbar-height) + 0.5rem);
+		left: 1rem;
+		right: 1rem;
+		width: auto;
+	}
+}
+/* Knappe Desktop-Breiten: engeres Menü, damit es mit der Lupe einzeilig bleibt. */
+@media (min-width: 1280px) and (max-width: 1400px) {
+	.site-header .wp-block-navigation,
+	.site-header .wp-block-navigation__container { gap: 1.5rem !important; }
+}
+.haeusel-nav-extras .haeusel-search-form { max-width: 26rem; margin-bottom: 1.5rem; }
+@media (prefers-reduced-motion: reduce) { .haeusel-search > summary { rotate: none !important; } }
+
+/* Suchergebnisse: Kacheln wie im Beitragsarchiv, dazu ein kurzer Auszug. Datum nur bei Beiträgen. */
+.haeusel-search-results .type-page .haeusel-news-date { display: none; }
+.haeusel-search-results .wp-block-post-excerpt,
+.haeusel-search-results .wp-block-post-excerpt__excerpt { margin: 0; font-size: 1rem; line-height: 1.6; }

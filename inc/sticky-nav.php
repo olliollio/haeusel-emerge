@@ -29,6 +29,7 @@ add_action(
 	var queued = false;
 	bar.classList.add('haeusel-navbar');
 
+	function searching() { return !!bar.querySelector('.haeusel-search[open]'); }
 	function show(visible) { bar.classList.toggle('is-visible', visible); }
 
 	function update() {
@@ -40,7 +41,7 @@ add_action(
 		if (!stuck) {
 			if (header.getBoundingClientRect().bottom <= 0) {
 				bar.classList.add('is-stuck');
-				show(bar.contains(document.activeElement));
+				show(searching() || bar.contains(document.activeElement));
 			}
 			lastY = y;
 			return;
@@ -56,6 +57,7 @@ add_action(
 			return;
 		}
 
+		if (searching()) { lastY = y; return; } // keep the open search field in place
 		if (Math.abs(y - lastY) < 6) return; // ignore jitter
 		show(y < lastY);
 		lastY = y;
