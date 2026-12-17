@@ -58,6 +58,9 @@ require_once get_stylesheet_directory() . '/inc/editor-choices.php';
 // Page links (?page_id=…) as readable addresses.
 require_once get_stylesheet_directory() . '/inc/permalinks.php';
 
+// Soft fade-in and smooth scrolling, switchable under Settings > Reading.
+require_once get_stylesheet_directory() . '/inc/motion.php';
+
 /*
  * SVG favicon for browsers that support it (sharp, transparent). The PNG site icon
  * (Settings → Site Icon) stays as fallback for Safari and home-screen icons; the SVG
