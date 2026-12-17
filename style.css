@@ -3,7 +3,7 @@ Theme Name: HäuselGrundschule (Emerge)
 Template: emerge-preschool
 Description: Eigenes Theme der HäuselGrundschule Zuzenhausen, aufgebaut auf „Emerge Preschool“. Enthält Kopf- und Fußbereich, Menüs, Farben, Schriften und Seitenvorlagen der Schule sowie alle deutschen Beschriftungen.
 Author: ollio
-Version: 1.16.1
+Version: 1.17.0
 Requires at least: 6.3
 Requires PHP: 7.4
 Text Domain: haeusel-emerge
@@ -74,6 +74,63 @@ License URI: http://www.gnu.org/licenses/gpl-2.0.html
 		var(--wp--preset--color--light-blue) 25% 50%,
 		var(--wp--preset--color--orange) 50% 75%,
 		var(--wp--preset--color--highlight) 75% 100%);
+}
+
+/*
+ * Homepage: the photos fade into one another (inc/hero-banner.php). The first one stays in
+ * the flow and sets the height, the others lie on top of it, above the 10px colour strip.
+ */
+.haeusel-hero-banner.has-slides { position: relative; isolation: isolate; cursor: pointer; }
+.has-slides > .haeusel-hero-banner__image { position: relative; visibility: hidden; }
+.has-slides > .haeusel-hero-banner__image.is-slide { position: absolute; inset: 0 0 auto; height: calc(100% - 10px); max-height: none; min-height: 0; aspect-ratio: auto; }
+.has-slides > .haeusel-hero-banner__image.is-current { visibility: visible; z-index: 1; }
+.has-slides > .haeusel-hero-banner__image.is-next { visibility: visible; z-index: 2; }
+
+.haeusel-hero-banner__toggle {
+	position: absolute;
+	z-index: 3;
+	right: 1rem;
+	bottom: calc(10px + 1rem);
+	display: grid;
+	place-items: center;
+	width: 2.75rem;
+	height: 2.75rem;
+	padding: 0;
+	border: 0;
+	border-radius: 50%;
+	background: var(--wp--preset--color--base);
+	color: var(--wp--preset--color--contrast);
+	cursor: pointer;
+}
+.haeusel-hero-banner__toggle[hidden] { display: none; }
+.haeusel-hero-banner__toggle:hover { background: var(--wp--preset--color--primary-light); }
+.haeusel-hero-banner__toggle:focus-visible { outline: 3px solid var(--wp--preset--color--contrast); outline-offset: -6px; }
+.haeusel-hero-banner__toggle .is-play,
+.is-playing .haeusel-hero-banner__toggle .is-pause { display: inline; }
+.haeusel-hero-banner__toggle .is-pause,
+.is-playing .haeusel-hero-banner__toggle .is-play { display: none; }
+
+/* A click on the photo does the same, so this one only shows up for the keyboard. */
+.haeusel-hero-banner__next {
+	position: absolute;
+	z-index: 3;
+	right: 4.5rem;
+	bottom: calc(10px + 1rem);
+	height: 2.75rem;
+	padding: 0 1.1rem;
+	border: 0;
+	border-radius: 1.4rem;
+	background: var(--wp--preset--color--base);
+	color: var(--wp--preset--color--contrast);
+	font: inherit;
+}
+.haeusel-hero-banner__next[hidden] { display: none; }
+.haeusel-hero-banner__next:not(:focus-visible) { opacity: 0; pointer-events: none; }
+.haeusel-hero-banner__next:focus-visible { outline: 3px solid var(--wp--preset--color--contrast); outline-offset: -6px; }
+
+@media (max-width: 600px) {
+	.haeusel-hero-banner__next { right: 4rem; bottom: calc(10px + 0.6rem); }
+	.haeusel-hero-banner__toggle { right: 0.6rem; bottom: calc(10px + 0.6rem); }
 }
 
 /* Pages, posts, archives, search, 404: flatter banner, so the content starts sooner. */
@@ -670,7 +727,9 @@ body .haeusel-tiles .wp-block-post-title a:is(:hover, :focus-visible) {
 		display: none;
 	}
 }
-
+.wp-block-heading{
+	text-wrap: balance;
+}
 /*
  * Homepage: three title-only tiles under "Wir über uns", leading to the overview
  * pages. Same look as the overview tiles: logo-colour surface, grey text, whole tile
