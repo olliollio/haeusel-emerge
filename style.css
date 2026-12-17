@@ -3,7 +3,7 @@ Theme Name: HäuselGrundschule (Emerge)
 Template: emerge-preschool
 Description: Eigenes Theme der HäuselGrundschule Zuzenhausen, aufgebaut auf „Emerge Preschool“. Enthält Kopf- und Fußbereich, Menüs, Farben, Schriften und Seitenvorlagen der Schule sowie alle deutschen Beschriftungen.
 Author: ollio
-Version: 1.19.0
+Version: 1.19.1
 Requires at least: 6.3
 Requires PHP: 7.4
 Text Domain: haeusel-emerge
@@ -1923,20 +1923,23 @@ body .haeusel-news-archive .haeusel-news-title a:is(:hover, :focus-visible, :vis
 .wp-block-post-content .wp-block-quote {
 	position: relative;
 	margin: var(--wp--preset--spacing--60, 2rem) 0;
-	padding: 0.25rem 0 0.25rem 5rem;
+	padding: 1.5rem 1.5rem 1.5rem 6rem;
+	border: 5px solid #f4f4f4;
+    border-radius: 10px;
+    max-width: 875px;
 }
 .wp-block-post-content .wp-block-quote:first-child { margin-top: 0; }
 .wp-block-post-content .wp-block-quote::before {
 	position: absolute;
-	top: 0;
-	left: 0;
-	margin: 0;
-	font-size: 7rem;
-	line-height: 0.9;
+    top: 0.8rem;
+    left: 1.4rem;
+    margin: 0;
+    font-size: 7rem;
+    line-height: 0.9;
 }
 .wp-block-post-content .wp-block-quote :is(p, cite) { margin-left: 0; }
 .wp-block-post-content .wp-block-quote p {
-	font-size: 1.5em;
+	font-size: 1.25em;
 	font-style: italic;
 	font-weight: 500;
 	line-height: 1.5;
@@ -1949,9 +1952,9 @@ body .haeusel-news-archive .haeusel-news-title a:is(:hover, :focus-visible, :vis
 	font-style: normal;
 }
 @media (max-width: 600px) {
-	.wp-block-post-content .wp-block-quote { padding-left: 3rem; }
-	.wp-block-post-content .wp-block-quote::before { font-size: 4.5rem; }
-	.wp-block-post-content .wp-block-quote p { font-size: 1.3em; }
+	.wp-block-post-content .wp-block-quote { padding-left: 4rem; }
+	.wp-block-post-content .wp-block-quote::before { font-size: 4.5rem;  left: 1rem; }
+	.wp-block-post-content .wp-block-quote p { font-size: 1.125rem; }
 }
 
 /* Startseite: mehr Luft zwischen Banner und Begrüßung (!important schlägt das Padding am Block). */
