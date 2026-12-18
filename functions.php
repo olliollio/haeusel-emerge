@@ -61,6 +61,12 @@ require_once get_stylesheet_directory() . '/inc/permalinks.php';
 // Soft fade-in and smooth scrolling, switchable under Settings > Reading.
 require_once get_stylesheet_directory() . '/inc/motion.php';
 
+// Own audio player design, the same in every browser.
+require_once get_stylesheet_directory() . '/inc/audio-player.php';
+
+// Small PDF covers next to linked PDFs (paragraph class haeusel-pdf-cover).
+require_once get_stylesheet_directory() . '/inc/pdf-cover.php';
+
 /*
  * SVG favicon for browsers that support it (sharp, transparent). The PNG site icon
  * (Settings → Site Icon) stays as fallback for Safari and home-screen icons; the SVG
