@@ -3,7 +3,7 @@ Theme Name: HäuselGrundschule (Emerge)
 Template: emerge-preschool
 Description: Eigenes Theme der HäuselGrundschule Zuzenhausen, aufgebaut auf „Emerge Preschool“. Enthält Kopf- und Fußbereich, Menüs, Farben, Schriften und Seitenvorlagen der Schule sowie alle deutschen Beschriftungen.
 Author: ollio
-Version: 1.20.1
+Version: 1.20.2
 Requires at least: 6.3
 Requires PHP: 7.4
 Text Domain: haeusel-emerge
@@ -1592,7 +1592,7 @@ body .haeusel-value-tiles h3 a:is(:hover, :focus-visible) {
 
 /* News-Detailseite: erster Absatz etwas größer, Galeriebilder mit farbigem Rahmen
    in den vier Hausfarben (hell, wie die Kacheln). */
-.single-post .wp-block-post-content > p:first-of-type { font-size: 1.15em; }
+.single-post .wp-block-post-content > p:first-of-type { font-size: 1.15em; font-weight: 600; }
 .single-post .wp-block-post-content .wp-block-gallery > .wp-block-image {
 	padding: 6px;
 	border-radius: 12px;
